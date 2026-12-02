@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>現在地マップ 試作</title>
+<style>
+:root{--ink:#1d2a2f;--sub:#6a7a80;--bg:#f4f6f3;--acc:#1f6f78;--blue:#1a73e8;--bad:#b3261e}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+header{padding:10px 14px 6px}h1{margin:0;font-size:19px}header small{color:var(--sub);font-size:12.5px}
+#map{position:relative;flex:1;min-height:300px;overflow:hidden;background:#dfe5e0;touch-action:none;cursor:grab;user-select:none}
+#tiles{position:absolute;left:0;top:0;width:0;height:0}
+#tiles img{position:absolute;width:256px;height:256px;display:block;-webkit-user-drag:none;pointer-events:none}
+.ov{position:absolute;left:0;top:0;pointer-events:none}
+.me{width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.35)}
+.acc{border-radius:50%;background:rgba(26,115,232,.15);border:1px solid rgba(26,115,232,.45)}
+.pin{margin:-30px 0 0 -12px;font-size:26px;line-height:1}
+.pinl{margin:-4px 0 0 14px;font-size:11.5px;font-weight:800;background:#fff;border-radius:6px;padding:1px 6px;box-shadow:0 1px 3px rgba(0,0,0,.3);white-space:nowrap;transform:translateY(-26px)}
+#poly{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.zb{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:5}
+.zb button{width:44px;height:44px;border:0;border-radius:12px;background:#fff;font-size:22px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.att{position:absolute;left:6px;bottom:4px;font-size:10px;color:#333;background:rgba(255,255,255,.75);padding:0 4px;border-radius:4px;z-index:5}
+.panel{padding:10px 14px 16px;background:#fff;border-top:1px solid #dfe5e0}
+.go{width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-size:18px;font-weight:800;color:#fff;background:var(--acc);min-height:56px}
+.go.on{background:#43545a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.row button{border:1.5px solid #dfe5e0;background:#fff;border-radius:12px;padding:10px;font:inherit;font-weight:700;font-size:14.5px;min-height:46px;color:var(--ink)}
+#st{margin:10px 0 0;font-size:15px;font-weight:700;line-height:1.45}
+#st.ng{color:var(--bad)}#st small{display:block;font-weight:500;color:var(--sub);font-size:12.5px}
+#blk{margin-top:8px;border-radius:12px;padding:10px 12px;font-weight:800;font-size:16px;background:#f1f3f1;color:var(--sub)}
+#blk.in{background:#e1f3ea;color:#1b6b47}
+#dbg{margin-top:8px;font-size:11.5px;color:var(--sub);word-break:break-all}
+</style></head><body>
+<header><h1>現在地マップ（試作）</h1><small>富士見台保育園まわり・位置情報が使えるかのテスト</small></header>
+<div id="map"><div id="tiles"></div><svg id="poly"></svg><div class="ov" id="ovp"><div class="pin">📌</div><div class="pinl">富士見台保育園</div></div><div class="ov acc" id="ova" style="display:none"></div><div class="ov me" id="ovm" style="display:none"></div>
+<div class="zb"><button id="zi" aria-label="拡大">＋</button><button id="zo" aria-label="縮小">－</button></div><div class="att">地理院タイル</div></div>
+<div class="panel">
+ <button class="go" id="go">📍 いまの場所を見る</button>
+ <div class="row"><button id="c1">🏠 保育園を中心に</button><button id="c2">🎯 自分を中心に</button></div>
+ <div id="blk">テストの枠（保育園まわり約200m四方）：確認前</div>
+ <p id="st">ボタンを押すと、位置情報の許可を聞かれます。<small>許可すると、地図の上に青い点で今いる場所が出ます。</small></p>
+ <div id="dbg"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const HOME={lat:35.66925,lon:139.346024};
+let Z=17,C={lat:HOME.lat,lon:HOME.lon},me=null,watch=null,tileErr=0,tileOk=0;
+const TS=256;
+const wx=(lon,z)=>(lon+180)/360*TS*Math.pow(2,z);
+const wy=(lat,z)=>{const s=Math.sin(lat*Math.PI/180);return(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*TS*Math.pow(2,z)};
+const lonOf=(x,z)=>x/(TS*Math.pow(2,z))*360-180;
+const latOf=(y,z)=>{const n=Math.PI-2*Math.PI*y/(TS*Math.pow(2,z));return 180/Math.PI*Math.atan(.5*(Math.exp(n)-Math.exp(-n)))};
+const map=$("map"),tiles=$("tiles"),cache={};
+// テスト用の枠（保育園まわり約200m四方）
+const dLat=100/111000,dLon=100/(111000*Math.cos(HOME.lat*Math.PI/180));
+const BOX=[[HOME.lat+dLat,HOME.lon-dLon],[HOME.lat+dLat,HOME.lon+dLon],[HOME.lat-dLat,HOME.lon+dLon],[HOME.lat-dLat,HOME.lon-dLon]];
+function inBox(p){return p.lat<=HOME.lat+dLat&&p.lat>=HOME.lat-dLat&&p.lon>=HOME.lon-dLon&&p.lon<=HOME.lon+dLon}
+function render(){
+ const W=map.clientWidth,H=map.clientHeight,cx=wx(C.lon,Z),cy=wy(C.lat,Z),ox=cx-W/2,oy=cy-H/2,n=Math.pow(2,Z);
+ const x0=Math.floor(ox/TS),x1=Math.floor((ox+W)/TS),y0=Math.floor(oy/TS),y1=Math.floor((oy+H)/TS);
+ const need={};
+ for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){if(y<0||y>=n)continue;const xx=((x%n)+n)%n,k=Z+"/"+xx+"/"+y;need[k+"@"+x]=1;
+  let im=cache[k+"@"+x];if(!im){im=new Image();im.onload=()=>{tileOk++;upd()};im.onerror=()=>{tileErr++;upd()};im.src="https://cyberjapandata.gsi.go.jp/xyz/std/"+k+".png";cache[k+"@"+x]=im;tiles.appendChild(im)}
+  im.style.left=(x*TS-ox)+"px";im.style.top=(y*TS-oy)+"px"}
+ [...tiles.children].forEach(im=>{const k=Object.keys(cache).find(q=>cache[q]===im);if(k&&!need[k]){im.remove();delete cache[k]}});
+ const pos=(lat,lon)=>[wx(lon,Z)-ox,wy(lat,Z)-oy];
+ const put=(el,lat,lon)=>{const[a,b]=pos(lat,lon);el.style.transform="translate("+a+"px,"+b+"px)"};
+ put($("ovp"),HOME.lat,HOME.lon);
+ if(me){$("ovm").style.display="block";put($("ovm"),me.lat,me.lon);const mpp=156543.03*Math.cos(me.lat*Math.PI/180)/Math.pow(2,Z),r=Math.max(10,me.acc/mpp),a=$("ova");a.style.display="block";a.style.width=a.style.height=(2*r)+"px";a.style.marginLeft=a.style.marginTop=(-r)+"px";put(a,me.lat,me.lon)}
+ $("poly").innerHTML='<polygon points="'+BOX.map(p=>pos(p[0],p[1]).join(",")).join(" ")+'" fill="rgba(46,158,107,.18)" stroke="#2e9e6b" stroke-width="3" stroke-dasharray="8 5"/>';
+}
+function upd(){$("dbg").textContent="地図タイル 読込 "+tileOk+" / 失敗 "+tileErr+(me?"　緯度経度 "+me.lat.toFixed(5)+", "+me.lon.toFixed(5)+"　誤差 約"+Math.round(me.acc)+"m":"")}
+// ドラッグ・ピンチ
+let drag=null,pts={},pinch=null;
+map.addEventListener("pointerdown",e=>{map.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];const k=Object.keys(pts);if(k.length==1)drag={x:e.clientX,y:e.clientY};else if(k.length==2){const a=pts[k[0]],b=pts[k[1]];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag=null}});
+map.addEventListener("pointermove",e=>{if(!pts[e.pointerId])return;pts[e.pointerId]=[e.clientX,e.clientY];const k=Object.keys(pts);
+ if(k.length==1&&drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};C={lat:latOf(wy(C.lat,Z)-dy,Z),lon:lonOf(wx(C.lon,Z)-dx,Z)};render()}
+ else if(k.length==2&&pinch){const a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d/pinch>1.5&&Z<18){Z++;pinch=d;render()}else if(d/pinch<.66&&Z>14){Z--;pinch=d;render()}}});
+const up=e=>{delete pts[e.pointerId];drag=null;pinch=null;const k=Object.keys(pts);if(k.length==1)drag={x:pts[k[0]][0],y:pts[k[0]][1]}};
+map.addEventListener("pointerup",up);map.addEventListener("pointercancel",up);
+$("zi").onclick=()=>{if(Z<18){Z++;render()}};$("zo").onclick=()=>{if(Z>14){Z--;render()}};
+$("c1").onclick=()=>{C={...HOME};render()};
+$("c2").onclick=()=>{if(me){C={lat:me.lat,lon:me.lon};render()}else setSt("まだ現在地が分かっていません。上のボタンを押してください。",true)};
+function setSt(t,ng,sub){const s=$("st");s.className=ng?"ng":"";s.innerHTML=t+(sub?"<small>"+sub+"</small>":"")}
+function onPos(p){const first=!me;me={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy||30};
+ if(first){C={lat:me.lat,lon:me.lon};if(Z<17)Z=17}
+ const i=inBox(me),b=$("blk");b.className=i?"in":"";b.textContent=i?"✔ いま、テストの枠の中にいます":"テストの枠の外です（保育園から約"+Math.round(Math.hypot((me.lat-HOME.lat)*111000,(me.lon-HOME.lon)*111000*Math.cos(HOME.lat*Math.PI/180)))+"m）";
+ setSt("✔ 現在地を取得しました","", "青い点が今いる場所です。薄い青の円は誤差の目安です。歩くと動きます。");render();upd()}
+function onErr(e){const m={1:"位置情報が許可されていません。",2:"位置を取得できませんでした（電波・GPSを確認）。",3:"時間がかかっています。もう一度ためしてください。"};
+ let sub="";if(e.code==1)sub="この画面（埋め込み表示）では許可が出せない場合があります。スマホの設定で、ブラウザの位置情報をオンにしてから、このページを単独で開き直してください。";
+ setSt("⚠ "+(m[e.code]||"うまく取得できませんでした。"),true,sub);$("go").textContent="📍 いまの場所を見る";$("go").classList.remove("on");watch=null}
+$("go").onclick=()=>{
+ if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;$("go").textContent="📍 いまの場所を見る";$("go").classList.remove("on");setSt("追跡を止めました。");return}
+ if(!navigator.geolocation){setSt("⚠ このブラウザは位置情報に対応していません。",true);return}
+ setSt("位置を取得中…（許可の確認が出たら「許可」）");
+ watch=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+ $("go").textContent="■ 追跡を止める";$("go").classList.add("on")};
+addEventListener("resize",render);render();upd();
+if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(r=>{$("dbg").dataset.p=r.state;setTimeout(()=>{$("dbg").textContent+="　位置情報の許可："+r.state},0)}).catch(()=>{})}
+</script></body></html>
