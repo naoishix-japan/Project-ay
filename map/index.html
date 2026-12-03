@@ -25,47 +25,48 @@ button{font:inherit;color:inherit;cursor:pointer}
 #legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px;vertical-align:-1px}
 #ctl{position:fixed;right:10px;top:62px;z-index:12;display:grid;gap:8px}
 #ctl .fab small{display:block;font-size:9.5px;font-weight:700;line-height:1;margin-top:1px}
-#ctl .fab{font-size:20px;gap:0}
+#ctl .fab{font-size:20px;gap:0}.fab.off{background:#e8590c;color:#fff}
 /* 下のシート */
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -3px 14px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom)}
-#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px 8px}
-#steps button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 2px 5px;font-weight:800;font-size:12.5px;line-height:1.25;position:relative;min-height:50px;color:var(--ink)}
-#steps button span{display:block;font-size:19px;line-height:1.1}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:6px 8px}
+#steps button{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:3px 2px;font-weight:800;font-size:12px;line-height:1.2;position:relative;min-height:38px;color:var(--ink);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:3px}
+#steps button span{font-size:15px}
 #steps button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 #steps button.ok::after{content:"✔";position:absolute;top:-6px;right:-3px;background:#2e9e6b;color:#fff;border-radius:99px;font-size:11px;width:19px;height:19px;line-height:19px}
 #steps button.rc::after{content:"●";position:absolute;top:-6px;right:-3px;background:#e11d48;color:#fff;border-radius:99px;font-size:10px;width:19px;height:19px;line-height:19px;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.35}}
-#sp{display:none;max-height:min(46vh,430px);overflow:auto;padding:2px 12px 14px;border-top:1px solid var(--line)}
+#sp{display:none;max-height:min(36vh,310px);overflow:auto;padding:2px 12px 14px;border-top:1px solid var(--line)}
 #sheet.open #sp{display:block}
-.h2{font-size:13px;font-weight:800;color:var(--sub);margin:12px 0 6px;display:flex;align-items:center;gap:6px}
+.h2{font-size:12px;font-weight:800;color:var(--sub);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
 .hint{font-size:12.5px;color:var(--sub);line-height:1.45;margin:6px 0 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row>*{flex:1 1 0;min-width:0}
-.btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 8px;font-weight:800;font-size:14px;min-height:46px;color:var(--ink);text-align:center}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.row>*{flex:1 1 0;min-width:0}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 6px;font-weight:800;font-size:13.5px;min-height:40px;color:var(--ink);text-align:center}
 .btn.p{background:var(--acc);color:#fff;border-color:var(--acc)}.btn.g{background:#2e9e6b;color:#fff;border-color:#2e9e6b}.btn.r{background:#e11d48;color:#fff;border-color:#e11d48}.btn.o{background:#e8590c;color:#fff;border-color:#e8590c}
 .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}.btn:disabled{opacity:.45}
-.btn.big{font-size:17px;min-height:56px;border-radius:14px}
+.btn.big{font-size:16px;min-height:46px;border-radius:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chip{border:1.5px solid #cfd8e6;background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px;color:#245a8d;min-height:38px}
+.chip{border:1.5px solid #cfd8e6;background:#fff;border-radius:999px;padding:5px 11px;font-weight:700;font-size:13px;color:#245a8d;min-height:34px;white-space:nowrap}.chip.g0{color:var(--sub);border-color:var(--line);background:#f4f6f3}
+.hs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 3px;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}.hs>*{flex:none}
 .chip.on{background:#3b82c4;color:#fff;border-color:#3b82c4}.chip small{font-weight:600;opacity:.8;margin-left:3px}
 .chip.t{border-color:#e8590c;color:#c2410c;background:#fff4ec}.chip.t.on{background:#e8590c;color:#fff}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mine{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1.5px solid #cfd8e6;background:#f3f8fd;border-radius:12px;padding:10px 12px;margin-top:6px;font-weight:700;font-size:14px}
 .mine b{color:#245a8d;min-width:78px}.mine small{color:var(--sub);font-weight:600;display:block}
 .mine.off{background:#f4f6f3;border-color:var(--line);color:var(--sub)}
-.stat{border-radius:14px;padding:12px;font-weight:800;font-size:17px;line-height:1.35;background:#f1f3f1;color:var(--sub)}
+.stat{border-radius:12px;padding:8px 10px;font-weight:800;font-size:15px;line-height:1.35;background:#f1f3f1;color:var(--sub)}
 .stat.in{background:#e7f5ee;color:#1b6b47}.stat.out{background:#fff4e5;color:#9a5a08}.stat small{display:block;font-size:12.5px;font-weight:600;margin-top:2px;color:inherit;opacity:.85}
-.big-n{display:flex;gap:10px}.big-n div{flex:1;background:#f4f6f3;border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--sub);font-weight:700}.big-n b{display:block;font-size:22px;color:var(--ink)}
-.blk{border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}
+.big-n{display:flex;gap:10px}.big-n div{flex:1;background:#f4f6f3;border-radius:10px;padding:5px;text-align:center;font-size:11px;color:var(--sub);font-weight:700}.big-n b{display:block;font-size:18px;color:var(--ink)}
+.blk{border:1.5px solid var(--line);border-radius:12px;padding:8px;margin-top:6px}.blk small.tm{display:block;color:var(--sub);font-size:12px;margin-top:4px}
 .blk .h{display:flex;align-items:center;gap:8px;font-weight:800}.blk .h .x{margin-left:auto;border:0;background:#eef2ee;border-radius:50%;width:30px;height:30px}
-.blk input{width:100%;font:inherit;font-size:17px;padding:10px;border:1.5px solid var(--line);border-radius:10px;margin-top:6px}
+.blk input{width:100%;font:inherit;font-size:16px;padding:8px;border:1.5px solid var(--line);border-radius:10px;margin-top:6px}
 .blk .st{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.blk .st button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-weight:700;font-size:13.5px}.blk .st button.on{background:#2e9e6b;color:#fff;border-color:#2e9e6b}.blk .st button.on.part{background:#f2a23a;border-color:#f2a23a}
+.blk .st button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px;font-weight:700;font-size:13.5px}.blk .st button.on{background:#2e9e6b;color:#fff;border-color:#2e9e6b}.blk .st button.on.part{background:#f2a23a;border-color:#f2a23a}
 .warn{background:#fff4e5;color:#7a4a05;border-radius:12px;padding:8px 10px;font-size:12.5px;margin-top:8px;line-height:1.45}
 textarea,.in{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid var(--line);border-radius:10px;margin-top:6px}
 .ok-t{color:#1b6b47;font-weight:800}.ng-t{color:var(--bad);font-weight:700;font-size:13px;margin-top:6px}
-.sumbox{background:#f4f6f3;border-radius:12px;padding:10px;font-size:13.5px;line-height:1.55;margin-top:8px;white-space:pre-wrap}
+.sumbox{background:#f4f6f3;border-radius:12px;padding:8px;font-size:13px;line-height:1.55;margin-top:8px;white-space:pre-wrap}
 /* 選んだブロック */
-#info{position:fixed;left:10px;right:10px;bottom:calc(var(--sh) + 10px);z-index:14;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.3);padding:10px 12px;display:none}
+#info{position:fixed;left:10px;right:10px;bottom:calc(var(--sh) + 8px);z-index:14;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.3);padding:7px 10px;display:none}#info .btn{min-height:36px;font-size:13px}
 #info .t{font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center}#info .t button.x{margin-left:auto;border:0;background:#eef2ee;border-radius:50%;width:30px;height:30px}
 #info .d{font-size:12.5px;color:var(--sub);margin-top:2px}
 /* モーダル */
@@ -151,7 +152,7 @@ function render(){
  if(Z>=14)BLOCKS.forEach(b=>{if(!shown(b))return;if(b.ex&&Z<17)return;const[a,c]=P(b.ct[0],b.ct[1]);if(a<-20||a>W+20||c<-20||c>H+20)return;const big=Z>=16,tg=TG.includes(b.id);
   s+='<text x="'+a.toFixed(1)+'" y="'+c.toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="'+(big?15:12)+'" font-weight="800" fill="#10202a" stroke="#fff" stroke-width="3" paint-order="stroke">'+(tg?"🎯":"")+no(b)+'</text>'+(Z>=16&&isPl(b)?'<text x="'+a.toFixed(1)+'" y="'+(c+15).toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="#245a8d" stroke="#fff" stroke-width="3" paint-order="stroke">'+esc(b.pd+(b.pw?" "+nk(b.pw):""))+'</text>':'')});
  s+=trkSvg(P);svg.innerHTML=s;
- if(me){const[a,b]=P(me.lon,me.lat);const m=$("ovm");m.style.display="block";m.style.transform="translate("+a+"px,"+b+"px)";const mpp=156543.03*Math.cos(me.lat*Math.PI/180)/n,r=Math.max(10,me.acc/mpp),e=$("ova");e.style.display="block";e.style.width=e.style.height=(2*r)+"px";e.style.marginLeft=e.style.marginTop=(-r)+"px";e.style.transform="translate("+a+"px,"+b+"px)"}}
+ if(me){const[a,b]=P(me.lon,me.lat);$("zm").classList.toggle("off",a<24||a>W-24||b<64||b>H-$("sheet").offsetHeight-12);const m=$("ovm");m.style.display="block";m.style.transform="translate("+a+"px,"+b+"px)";const mpp=156543.03*Math.cos(me.lat*Math.PI/180)/n,r=Math.max(10,me.acc/mpp),e=$("ova");e.style.display="block";e.style.width=e.style.height=(2*r)+"px";e.style.marginLeft=e.style.marginTop=(-r)+"px";e.style.transform="translate("+a+"px,"+b+"px)"}}
 function fit(list,minZ,maxZ){if(!list.length)return;let a=1e9,c=-1e9,d=1e9,e=-1e9;list.forEach(b=>{a=Math.min(a,b.bb[0]);c=Math.max(c,b.bb[2]);d=Math.min(d,b.bb[1]);e=Math.max(e,b.bb[3])});
  const[,,W,H,top,bot]=OFF(),aw=W-80,ah=bot-top-50;let z=maxZ;while(z>minZ&&(wx(c,z)-wx(a,z)>aw||wy(d,z)-wy(e,z)>ah))z--;Z=z;C={lat:(d+e)/2,lon:(a+c)/2};render()}
 /* 操作（ドラッグ・ピンチ・タップ） */
@@ -174,7 +175,12 @@ const inB=(b,lat,lon)=>b.g.some(q=>inRing(q[0],lon,lat));
 function samp(p,step){const o=[];for(let i=0;i<p.length;i++){if(!i){o.push(p[0]);continue}const a=p[i-1],c=p[i],d=mt(a,c),n=Math.max(1,Math.ceil(d/step));for(let k=1;k<=n;k++)o.push([a[0]+(c[0]-a[0])*k/n,a[1]+(c[1]-a[1])*k/n,c[2]])}return o}
 const lenIn=(p,b)=>{if(p.length<2)return 0;let n=0;const s=samp(p,5);for(let i=1;i<s.length;i++)if(inB(b,s[i][0],s[i][1])&&inB(b,s[i-1][0],s[i-1][1]))n++;return Math.round(n*lenOf(p)/(s.length-1))};
 const minIn=(T,b)=>{const ins=T.pts.filter(q=>inB(b,q[0],q[1]));return ins.length>1?(ins[ins.length-1][2]-ins[0][2])/60000:0};
-const curT=()=>rec?TRK[TRK.length-1]:null;
+const openT=()=>{const T=TRK[TRK.length-1];return T&&!T.e&&T.segs?T:null};
+const curT=()=>rec?openT():null;
+const elapsed=T=>T.segs?T.segs.reduce((a,x)=>a+((x.b||Date.now())-x.a),0):(T.e?T.e-T.s:0);
+const dayMs=()=>TRK.filter(t=>t.date==todayISO()).reduce((a,t)=>a+elapsed(t),0);
+function blockMs(T,b){let ms=0;const p=T.pts;for(let i=1;i<p.length;i++){const a=p[i-1],c=p[i];if(!inB(b,a[0],a[1])||!inB(b,c[0],c[1]))continue;const dt=c[2]-a[2];if(dt<=0||dt>600000)continue;if(T.segs&&!T.segs.some(x=>a[2]>=x.a&&c[2]<=(x.b||1e15)))continue;ms+=dt}return ms}
+const blockMin=id=>Math.round(TRK.filter(t=>t.date==todayISO()).reduce((a,t)=>a+blockMs(t,BID[id]),0)/60000);
 function touched(T){const o=[];BLOCKS.forEach(b=>{if(b.ex)return;const m=lenIn(T.pts,b);if(m>=25)o.push({id:b.id,m})});return o.sort((a,b)=>b.m-a.m)}
 function trkSvg(P){let s="";const mpp=156543.03*Math.cos(C.lat*Math.PI/180)/Math.pow(2,Z),w=Math.max(6,30/mpp);
  const pl=a=>a.map(q=>P(q[1],q[0]).map(v=>v.toFixed(1)).join(",")).join(" ");
@@ -198,11 +204,15 @@ function onPos(p){recPt(p);const first=!me;me={lat:p.coords.latitude,lon:p.coord
  render();upd()}
 function onErr(e){gpsErr=({1:"位置情報が許可されていません（スマホの設定で、このブラウザの位置情報をオンに）",2:"位置を取得できません（電波・GPSを確認）",3:"時間がかかっています。もう一度ためしてください"})[e.code]||"位置を取得できませんでした";watch=null;upd()}
 function recPt(p){if(!rec)return;const lat=p.coords.latitude,lon=p.coords.longitude;if((p.coords.accuracy||0)>60)return;const T=curT();if(!T)return;const l=T.pts[T.pts.length-1];if(l&&mt(l,[lat,lon])<8)return;T.pts.push([+lat.toFixed(6),+lon.toFixed(6),Date.now()]);LS("ay_trk",TRK)}
-async function startRec(){if(rec)return;startGPS(true);rec=true;TRK.push({id:Date.now(),s:Date.now(),pts:me?[[+me.lat.toFixed(6),+me.lon.toFixed(6),Date.now()]]:[],who:WHO,date:todayISO()});LS("ay_trk",TRK);try{wl=await navigator.wakeLock.request("screen")}catch(e){}
+async function startRec(){if(rec)return;startGPS(true);let T=openT();if(!T){T={id:Date.now(),s:Date.now(),pts:[],segs:[],who:WHO,date:todayISO()};TRK.push(T)}
+ T.segs.push({a:Date.now(),b:null});if(me)T.pts.push([+me.lat.toFixed(6),+me.lon.toFixed(6),Date.now()]);rec=true;LS("ay_trk",TRK);try{wl=await navigator.wakeLock.request("screen")}catch(e){}
  clearInterval(tick);tick=setInterval(()=>{upd(true)},1000);upd()}
-async function stopRec(){if(!rec)return null;rec=false;clearInterval(tick);const T=TRK[TRK.length-1];T.e=Date.now();try{wl&&wl.release()}catch(e){}wl=null;
+function pauseRec(){if(!rec)return;rec=false;clearInterval(tick);const T=openT();if(T){const x=T.segs[T.segs.length-1];if(x&&!x.b)x.b=Date.now()}LS("ay_trk",TRK);try{wl&&wl.release()}catch(e){}wl=null;upd()}
+async function stopRec(){const T=openT();if(!T)return null;if(rec)pauseRec();T.e=Date.now();
  if(T.pts.length<2){TRK.pop();LS("ay_trk",TRK);upd();return null}
- T.m=Math.round(lenOf(T.pts));T.min=Math.max(1,Math.round((T.e-T.s)/60000));T.blocks=touched(T);LS("ay_trk",TRK);upd();uploadTrail(T);return T}
+ T.m=Math.round(lenOf(T.pts));T.min=Math.max(1,Math.round(elapsed(T)/60000));T.blocks=touched(T);LS("ay_trk",TRK);upd();uploadTrail(T);return T}
+/* 前回の記録が途中のまま（画面を閉じた等）なら、一時停止の状態で残す */
+(function(){const T=openT();if(!T)return;if(Date.now()-T.s>14*36e5){T.e=Date.now();T.m=Math.round(lenOf(T.pts));T.min=Math.max(1,Math.round(elapsed(T)/60000));T.blocks=touched(T);}else{const x=T.segs[T.segs.length-1];if(x&&!x.b){const l=T.pts.length?T.pts[T.pts.length-1][2]:x.a;x.b=Math.max(x.a,l)}}LS("ay_trk",TRK)})();
 async function uploadTrail(T){if(!CODE||!APP||T.sync)return false;let pts=T.pts;if(pts.length>700){const k=Math.ceil(pts.length/700);pts=pts.filter((_,i)=>i%k==0||i==pts.length-1)}
  try{await api({a:"trail",date:T.date||todayISO(),who:T.who||WHO,blocks:(T.blocks||[]).map(b=>b.id),m:T.m||Math.round(lenOf(T.pts)),min:T.min||1,pts});T.sync=true;LS("ay_trk",TRK);upd();return true}catch(e){return false}}
 
@@ -239,15 +249,16 @@ function where(){
  if(here)return{cls:"in",h:"✔ いま "+here.id+" の中です<small>"+stOf(here)+"・約"+here.n+"枚"+(here.pd?"・📅"+here.pd+"予定":"")+"　（目的地を決めなくても配れます）"+acc+"</small>"};
  const r=nearest(me.lat,me.lon);return{cls:"out",h:"いまは、どのブロックの中でもありません"+(r?"<small>いちばん近いのは "+r.b.id+"（約"+Math.round(r.d)+"m・"+dirJ([me.lat,me.lon],[r.b.ct[1],r.b.ct[0]])+"のほう）"+acc+"</small>":"")}}
 function upd(tickOnly){
- const T=curT(),w=me?hit(me.lat,me.lon):null,here=w&&!w.ex?w:null;
+ const T=curT(),P=openT(),w=me?hit(me.lat,me.lon):null,here=w&&!w.ex?w:null;
  $("pill").classList.toggle("rec",!!T);
- if(T){$("pt").textContent="🔴 配布中　"+hms(Date.now()-T.s)+"　"+kmStr(lenOf(T.pts));$("ps").textContent=(here?here.id+" の中":"位置を確認中…")+(TG.length?"　🎯"+TG.join("・"):"")}
+ if(T){$("pt").textContent="🔴 配布中　累計 "+hms(dayMs())+"　"+kmStr(lenOf(T.pts));$("ps").textContent=(here?here.id+" の中":"位置を確認中…")+(TG.length?"　🎯"+TG.join("・"):"")+"　（タップで操作）"}
+ else if(P){$("pt").textContent="⏸ 一時停止中　累計 "+hms(dayMs());$("ps").textContent="タップで「再開」できます"}
  else{$("pt").textContent=WHO?"👤 "+WHO+" さん":"👤 名前を選ぶ（タップ）";$("ps").textContent=TG.length?"🎯 "+TG.join("・"):"配るブロック未設定（自由に配れます）"}
  const sb=document.querySelectorAll("#steps button");
  sb.forEach(b=>{const n=+b.dataset.s;b.classList.toggle("on",ST==n);b.classList.remove("ok","rc");
   if(n==1&&TG.length)b.classList.add("ok");
   if(n==2&&me&&(TG.length?TG.some(id=>inB(BID[id],me.lat,me.lon)):here))b.classList.add("ok");
-  if(n==3){if(rec)b.classList.add("rc");else if(todayTrk().length)b.classList.add("ok")}
+  if(n==3){if(rec)b.classList.add("rc");else if(P||todayTrk().length)b.classList.add("ok")}
   if(n==4&&DAY.items.length)b.classList.add("ok")});
  if(ST==2&&$("sp").firstChild)p2(true);if(ST==3)p3(true);
  const f=$("info");if(selId&&BID[selId])showInfo();else f.style.display="none"}
@@ -270,70 +281,69 @@ function setTG(a){TG=a;LS("ay_tg",TG);upd();render();if(ST==1)p1();if(ST==4)p4()
 /* ---- ① エリア ---- */
 function p1(){
  const m=mineList(),dates=[...new Set(PLAN.filter(p=>p.b.length).map(p=>p.d))];
- let h='<div class="h2">👤 あなた</div><div class="row"><button class="btn" data-a="who">'+(WHO?esc(WHO)+" さん　▾":"名前を選ぶ　▾")+'</button></div>';
- h+='<div class="h2">📅 あなたの予定</div>';
- if(!WHO)h+='<p class="hint">名前を選ぶと、あなたの予定が出ます。</p>';
- else if(!CODE)h+='<p class="hint">予定は、合言葉を入れると出ます（☰ メニュー → 合言葉）。予定がなくても、自由に配れます。</p>';
- else if(!m.length)h+='<p class="hint">予定はありません。<b>自由に配れます</b>（地図でブロックをタップ）。</p>';
- else m.forEach(({p,i})=>{const ids=p.b.filter(id=>BID[id]&&stOf(BID[id])!="完了"),past=p.iso&&p.iso<todayISO();
-  h+=ids.length?'<button class="mine'+(past?" off":"")+'" data-a="mine" data-i="'+i+'"><b>'+esc(p.d)+(p.wd?"（"+p.wd+"）":"")+'</b><span>'+ids.map(x=>x.slice(-2)).join("・")+'<small>'+esc(BID[ids[0]].town)+" "+ids.join(" ")+(p.time?"　"+esc(p.time):"")+'</small></span></button>'
-   :'<div class="mine off"><b>'+esc(p.d)+(p.wd?"（"+p.wd+"）":"")+'</b><span>'+(p.b.length?"配布ずみ":"ブロック未定（自由に配る）")+(p.time?"　"+esc(p.time):"")+'</span></div>'});
- h+='<div class="h2">🗺 地図に出すもの</div><div class="seg"><button class="btn'+(V.mode=="all"?" on":"")+'" data-a="vall">全ブロック</button><button class="btn'+(V.mode=="plan"?" on":"")+'" data-a="vplan">予定のブロックだけ</button></div>';
+ let h='<div class="row" style="margin-top:2px"><button class="btn" data-a="who" style="flex:1.3">👤 '+(WHO?esc(WHO):"名前を選ぶ")+' ▾</button><button class="btn'+(V.mode=="all"?" on":"")+'" data-a="vall">全ブロック</button><button class="btn'+(V.mode=="plan"?" on":"")+'" data-a="vplan">予定のみ</button></div>';
+ h+='<div class="h2">🔍 エリアを拡大</div><div class="hs"><button class="chip" data-a="zall">全体</button>'+TOWNS.map(([id,n])=>'<button class="chip" data-a="zta" data-t="'+id+'">'+esc(n)+'</button>').join("")+'</div>';
  if(V.mode=="plan"){
-  h+='<div class="h2">いつ</div><div class="chips"><button class="chip'+(V.d?"":" on")+'" data-a="vd" data-v="">すべて</button>'+dates.map(d=>'<button class="chip'+(V.d==d?" on":"")+'" data-a="vd" data-v="'+esc(d)+'">'+esc(d)+(PLAN.find(p=>p.d==d).wd?"（"+PLAN.find(p=>p.d==d).wd+"）":"")+'</button>').join("")+'</div>';
+  h+='<div class="h2">📅 いつ</div><div class="hs"><button class="chip'+(V.d?"":" on")+'" data-a="vd" data-v="">すべて</button>'+dates.map(d=>{const w=PLAN.find(p=>p.d==d).wd;return'<button class="chip'+(V.d==d?" on":"")+'" data-a="vd" data-v="'+esc(d)+'">'+esc(d)+(w?"（"+w+"）":"")+'</button>'}).join("")+'</div>';
   const ws=[...new Set(PLAN.filter(p=>p.b.length&&p.who&&(!V.d||p.d==V.d)).map(p=>p.who))];
-  if(ws.length)h+='<div class="h2">だれ</div><div class="chips"><button class="chip'+(V.w?"":" on")+'" data-a="vw" data-v="">全員</button>'+ws.map(w=>'<button class="chip'+(V.w==w?" on":"")+'" data-a="vw" data-v="'+esc(w)+'">'+esc(w)+'</button>').join("")+'</div>';
-  const bs=plB();if(bs.length>1&&(V.d||V.w))h+='<div class="h2">ブロック（押すとそこへ拡大）</div><div class="chips">'+bs.map(b=>'<button class="chip" data-a="zb" data-id="'+b.id+'">'+b.id+'</button>').join("")+'</div>'}
+  if(ws.length)h+='<div class="h2">だれ</div><div class="hs"><button class="chip'+(V.w?"":" on")+'" data-a="vw" data-v="">全員</button>'+ws.map(w=>'<button class="chip'+(V.w==w?" on":"")+'" data-a="vw" data-v="'+esc(w)+'">'+esc(w)+'</button>').join("")+'</div>';
+  const bs=plB();if(bs.length>1&&(V.d||V.w))h+='<div class="h2">ブロック（押すとそこへ拡大）</div><div class="hs">'+bs.map(b=>'<button class="chip" data-a="zb" data-id="'+b.id+'">'+b.id+'</button>').join("")+'</div>'}
+ else{
+  h+='<div class="h2">📅 あなたの予定</div>';
+  if(!WHO)h+='<p class="hint">名前を選ぶと出ます。予定がなくても自由に配れます。</p>';
+  else if(!CODE)h+='<p class="hint">合言葉を入れると出ます（☰ → 合言葉）。</p>';
+  else if(!m.length)h+='<p class="hint">予定なし。<b>自由に配れます</b>（地図でブロックをタップ）。</p>';
+  else h+='<div class="hs">'+m.map(({p,i})=>{const ids=p.b.filter(id=>BID[id]&&stOf(BID[id])!="完了"),d=esc(p.d)+(p.wd?"（"+p.wd+"）":"");return ids.length?'<button class="chip" data-a="mine" data-i="'+i+'">'+d+"　"+ids.map(x=>x.slice(-2)).join("・")+'</button>':'<span class="chip g0">'+d+(p.b.length?" 配布ずみ":" ブロック未定")+'</span>'}).join("")+'</div>'}
  h+='<div class="h2">🎯 配るブロック</div>';
- h+=TG.length?'<div class="chips">'+TG.map(id=>'<button class="chip t on" data-a="tgx" data-id="'+id+'">'+id+' ✕</button>').join("")+'</div><div class="row"><button class="btn" data-a="zt">🔍 まとめて見る</button><button class="btn p" data-a="s2">📍 現地へ →</button></div>'
-  :'<p class="hint">地図のブロックをタップして決めます。<b>決めなくても配れます。</b></p><div class="row"><button class="btn p" data-a="s2">📍 決めずに現地へ →</button></div>';
+ h+=TG.length?'<div class="hs">'+TG.map(id=>'<button class="chip t on" data-a="tgx" data-id="'+id+'">'+id+' ✕</button>').join("")+'</div><div class="row"><button class="btn" data-a="zt">🔍 まとめて見る</button><button class="btn p" data-a="s2">📍 現地へ →</button></div>'
+  :'<div class="row" style="align-items:center"><span class="hint" style="flex:1.4;margin:0">地図のブロックをタップで決めます（決めなくてもOK）</span><button class="btn p" data-a="s2">📍 現地へ →</button></div>';
  SP(h)}
 /* ---- ② 現地 ---- */
 function p2(soft){const w=where();
- const dyn='<div class="stat '+w.cls+'" id="wst">'+w.h+'</div>';
- if(soft&&$("wst")){$("wst").className="stat "+w.cls;$("wst").innerHTML=w.h;const g=$("gb");if(g){g.textContent=watch!=null?"■ 現在地の追跡を止める":"📍 現在地を取得する";g.classList.toggle("on",watch!=null)}return}
- SP(dyn+'<div class="row"><button class="btn big '+(watch!=null?"on":"p")+'" id="gb" data-a="gps">'+(watch!=null?"■ 現在地の追跡を止める":"📍 現在地を取得する")+'</button></div>'
-  +'<div class="row"><button class="btn" data-a="zm">◎ 自分を中心に</button><button class="btn" data-a="zt">🔍 '+(TG.length?"目的地を見る":"近くのブロックを見る")+'</button></div>'
-  +'<div class="row"><button class="btn g" data-a="s3">🚶 配布へ →</button></div><p class="hint">ブロックの境目では、誤差のぶんずれることがあります。青い点がいまの場所です。</p>')}
+ if(soft&&$("wst")){$("wst").className="stat "+w.cls;$("wst").innerHTML=w.h;const g=$("gb");if(g){g.textContent=watch!=null?"■ 追跡を止める":"📍 現在地を取得";g.classList.toggle("on",watch!=null)}return}
+ SP('<div class="stat '+w.cls+'" id="wst">'+w.h+'</div><div class="row"><button class="btn '+(watch!=null?"on":"p")+'" id="gb" data-a="gps">'+(watch!=null?"■ 追跡を止める":"📍 現在地を取得")+'</button><button class="btn" data-a="zm">◎ 自分を中心に</button></div><div class="row"><button class="btn" data-a="zt">🔍 '+(TG.length?"目的地を見る":"近くのブロック")+'</button><button class="btn g" data-a="s3">🚶 配布へ →</button></div>')}
 /* ---- ③ 配布 ---- */
-function p3(soft){const T=curT();let h="";
- if(T){const here=me?hit(me.lat,me.lon):null,h2=here&&!here.ex?here:null,inS=h2?lenIn(T.pts,h2):0;
-  h+='<div class="stat in" style="background:#fff1ee;color:#b3261e">🔴 足あとを記録しています<small>画面を消したり別のアプリに切り替えると、記録が止まることがあります。配っている間は、この画面を開いたままに。</small></div>';
-  h+='<div class="big-n" style="margin-top:8px"><div>時間<b>'+hms(Date.now()-T.s)+'</b></div><div>歩いた距離<b>'+kmStr(lenOf(T.pts))+'</b></div><div>いま<b>'+(h2?h2.id:"—")+'</b></div></div>'}
- else{const l=lastStop;
-  h+='<button class="btn g big" style="width:100%" data-a="rec">▶ 配布をはじめる（足あとを記録）</button><p class="hint">歩いた道をGPSで記録します。予定にないブロックでも、自由に配れます。</p>';
-  if(l)h+='<div class="stat in" style="margin-top:8px">✔ 記録しました：'+kmStr(l.m)+'・'+l.min+'分<small>通ったブロック：'+((l.blocks||[]).map(b=>b.id+"（約"+b.m+"m）").join("、")||"なし")+(CODE?(l.sync?"　☁保存ずみ":"　（☁未保存：メニューから保存できます）"):"")+'</small></div><div class="row"><button class="btn p" data-a="s4">📮 完了を報告する →</button></div>'}
- h+='<div class="row"><button class="btn" data-a="zm">◎ 自分を中心に</button><button class="btn" data-a="zt">🔍 '+(TG.length?"配るブロック全体":"近くのブロック")+'</button></div>';
- if(T)h+='<div class="row"><button class="btn r" data-a="stop">■ 配布をおわる</button></div>';
- h+='<div class="row"><button class="btn'+(drawing?" o":"")+'" data-a="draw">'+(drawing?"✏️ 線を引くのをやめる":"✏️ 手で道を線で記録")+'</button></div>';
- if(drawing)h+='<div class="row"><button class="btn" data-a="du">↩ 1つ戻す</button><button class="btn" data-a="dc">🗑 やり直す</button></div><div class="row"><button class="btn o" data-a="df">✔ この線を保存</button></div><p class="hint">配った道を、通った順に地図の上でタップして点を打ちます。</p>';
- if($("sp").dataset.p=="3"&&soft&&T&&$("sp").dataset.r=="1"){const n=document.querySelectorAll("#sp .big-n b");if(n.length==3){n[0].textContent=hms(Date.now()-T.s);n[1].textContent=kmStr(lenOf(T.pts));const here=me?hit(me.lat,me.lon):null;n[2].textContent=here&&!here.ex?here.id:"—";return}}
- SP(h);$("sp").dataset.p="3";$("sp").dataset.r=T?"1":"0"}
+function p3(soft){const T=curT(),P=openT();const key=(T?"run":P?"pause":"idle")+(drawing?"D":"")+(lastStop?"L":"");
+ const here=me?hit(me.lat,me.lon):null,h2=here&&!here.ex?here:null;
+ if(soft&&$("sp").dataset.p=="3"&&$("sp").dataset.k==key){const n=document.querySelectorAll("#sp .big-n b");if(P&&n.length==3){n[0].textContent=hms(elapsed(P));n[1].textContent=hms(dayMs());n[2].textContent=kmStr(lenOf(P.pts))}return}
+ let h="";
+ if(P){h+='<div class="stat '+(T?"":"out")+'" style="'+(T?"background:#fff1ee;color:#b3261e":"")+'">'+(T?"🔴 足あとを記録しています<small>画面を開いたままに（消すと止まることがあります）</small>":"⏸ 一時停止中<small>「再開」で続きから。累計の時間は残ります。</small>")+'</div>'
+   +'<div class="big-n" style="margin-top:6px"><div>今回<b>'+hms(elapsed(P))+'</b></div><div>今日の累計<b>'+hms(dayMs())+'</b></div><div>歩いた距離<b>'+kmStr(lenOf(P.pts))+'</b></div></div>'
+   +'<div class="row">'+(T?'<button class="btn o" data-a="pause">⏸ 一時停止</button>':'<button class="btn g" data-a="rec">▶ 再開</button>')+'<button class="btn r" data-a="stop">■ おわる</button></div>'}
+ else{h+='<div class="row" style="margin-top:2px"><button class="btn g big" style="flex:1" data-a="rec">▶ 配布をはじめる（足あと記録）</button></div>';
+  const dm=dayMs();if(dm)h+='<p class="hint">今日の累計 <b>'+hms(dm)+'</b>（止めても残ります）</p>';
+  if(lastStop)h+='<div class="stat in" style="margin-top:6px">✔ 記録しました：'+kmStr(lastStop.m)+'・'+lastStop.min+'分<small>通ったブロック：'+((lastStop.blocks||[]).map(b=>b.id+"（"+b.m+"m）").join("、")||"なし")+(CODE?(lastStop.sync?"　☁保存ずみ":"　（☁未保存：☰から保存）"):"")+'</small></div><div class="row"><button class="btn p" data-a="s4">📮 完了を報告する →</button></div>'}
+ h+='<div class="row"><button class="btn" data-a="zm">◎ 自分</button><button class="btn" data-a="zt">🔍 '+(TG.length?"配るブロック":"近く")+'</button><button class="btn'+(drawing?" o":"")+'" data-a="draw">✏️ 手で線</button></div>';
+ if(drawing)h+='<div class="row"><button class="btn" data-a="du">↩ 戻す</button><button class="btn" data-a="dc">🗑 やり直す</button><button class="btn o" data-a="df">✔ 保存</button></div><p class="hint">配った道を、通った順に地図の上でタップして点を打ちます。</p>';
+ SP(h);$("sp").dataset.p="3";$("sp").dataset.k=key}
 /* ---- ④ 報告 ---- */
+const rowsMin=()=>RP.rows.reduce((a,r)=>a+blockMin(r.id),0);
 function syncRows(){const add=id=>{const b=BID[id];if(!b||b.ex||RP.excl.includes(id)||DAY.items.some(x=>x.id==id)||RP.rows.some(r=>r.id==id))return;RP.rows.push({id,est:b.n,n:"",st:"完了"})};
- TG.forEach(add);const T=lastStop;if(T&&T.blocks)T.blocks.forEach(b=>add(b.id));if(lastStop&&!RP.mins)RP.mins=String(lastStop.min||"")}
-function trailNote(){const L=[];RP.rows.forEach(r=>{const b=BID[r.id],w=todayTrk().reduce((a,T)=>a+lenIn(T.pts,b),0),g=RNG.filter(x=>x.blocks.includes(r.id)).reduce((a,x)=>a+x.len,0);if(w>0)L.push(r.id+" 足あと約"+Math.round(w)+"m");if(g>0)L.push(r.id+" 範囲線約"+Math.round(g)+"m")});return L.length?"（地図："+L.join("／")+"）":""}
+ TG.forEach(add);const T=lastStop;if(T&&T.blocks)T.blocks.forEach(b=>add(b.id));if(!RP.mins){const t=rowsMin()||(lastStop&&lastStop.min)||0;if(t)RP.mins=String(t)}}
+function trailNote(){const L=[];RP.rows.forEach(r=>{const b=BID[r.id],w=todayTrk().reduce((a,T)=>a+lenIn(T.pts,b),0),g=RNG.filter(x=>x.blocks.includes(r.id)).reduce((a,x)=>a+x.len,0),t=blockMin(r.id);if(w>0)L.push(r.id+" 足あと約"+Math.round(w)+"m"+(t?"・滞在約"+t+"分":""));if(g>0)L.push(r.id+" 範囲線約"+Math.round(g)+"m")});return L.length?"（地図："+L.join("／")+"）":""}
 function repWarns(){const w=[];RP.rows.forEach(r=>{const n=+r.n;if(!n)return;const q=n/r.est;if(q>1.3)w.push(r.id+"：推定"+r.est+"枚より多いです（数え間違い？）");if(r.st=="完了"&&q<.5)w.push(r.id+"：「全部配った」ですが推定の半分未満です。「途中まで」では？")});return w}
 const repOK=()=>WHO&&RP.rows.length&&RP.rows.every(r=>Number.isInteger(+r.n)&&+r.n>=1&&+r.n<=9999);
 function p4(){syncRows();let h="";
- if(RP.sent){h+='<div class="stat in">✔ 完了報告を送りました<small>管理する人が確認すると、ダッシュボードに反映されます。</small></div><div class="row"><button class="btn p" data-a="s1">🗺 次のエリアへ（①に戻る）</button></div>'}
+ if(RP.sent)h+='<div class="stat in">✔ 完了報告を送りました<small>管理する人が確認すると、ダッシュボードに反映されます。</small></div><div class="row"><button class="btn p" data-a="s1">🗺 次のエリアへ（①へ）</button></div>';
  h+='<div class="h2">📮 完了したブロック</div>';
- if(!RP.rows.length)h+='<p class="hint">報告するブロックがありません。①で「配るブロック」を決めるか、下の「ブロックを足す」で選びます。</p>';
- RP.rows.forEach((r,i)=>{h+='<div class="blk"><div class="h">'+esc(r.id)+'<span style="font-weight:600;color:var(--sub);font-size:13px">'+esc(BID[r.id].town)+'</span><button class="x" data-a="rx" data-i="'+i+'" aria-label="外す">✕</button></div>'
-  +'<input type="number" inputmode="numeric" placeholder="配った枚数" value="'+esc(r.n)+'" data-i="'+i+'" data-f="n"><div class="row" style="margin-top:6px"><button class="btn" data-a="est" data-i="'+i+'">推定 '+r.est+'枚を入れる</button></div>'
-  +'<div class="st"><button class="'+(r.st=="完了"?"on":"")+'" data-a="st" data-i="'+i+'" data-v="完了">全部配った</button><button class="'+(r.st=="一部配布"?"on part":"")+'" data-a="st" data-i="'+i+'" data-v="一部配布">途中まで</button></div></div>'});
+ if(!RP.rows.length)h+='<p class="hint">報告するブロックがありません。①で「配るブロック」を決めるか、「ブロックを足す」で選びます。</p>';
+ RP.rows.forEach((r,i)=>{const t=blockMin(r.id);h+='<div class="blk"><div class="h">'+esc(r.id)+'<span style="font-weight:600;color:var(--sub);font-size:12.5px">'+esc(BID[r.id].town)+'</span><button class="x" data-a="rx" data-i="'+i+'" aria-label="外す">✕</button></div>'
+  +'<div class="row" style="margin-top:4px"><input type="number" inputmode="numeric" placeholder="配った枚数" value="'+esc(r.n)+'" data-i="'+i+'" data-f="n" style="flex:1.3;margin-top:0"><button class="btn" data-a="est" data-i="'+i+'">推定'+r.est+'</button></div>'
+  +'<div class="st"><button class="'+(r.st=="完了"?"on":"")+'" data-a="st" data-i="'+i+'" data-v="完了">全部配った</button><button class="'+(r.st=="一部配布"?"on part":"")+'" data-a="st" data-i="'+i+'" data-v="一部配布">途中まで</button></div>'
+  +'<small class="tm">⏱ 足あと上の滞在（今日の累計）：'+(t?"約"+t+"分":"記録なし")+'</small></div>'});
  h+='<div class="row"><button class="btn" data-a="addb">＋ ブロックを足す</button></div>';
- h+='<div class="h2">かかった時間（分）・気づいたこと</div><input class="in" type="number" inputmode="numeric" placeholder="分（任意）" value="'+esc(RP.mins)+'" data-f="mins"><textarea rows="2" placeholder="気づいたこと（なくてもOK）" data-f="note">'+esc(RP.note)+'</textarea>';
- h+='<div id="rw"></div>';
- if(!CODE)h+='<div class="row"><button class="btn p big" data-a="login">🔑 合言葉を入れて送る</button></div><p class="hint">合言葉を入れると、この画面から報告が送れます。</p>';
- else h+='<div class="row"><button class="btn g big" id="rsend" data-a="send">✔ 完了報告を送る</button></div>';
+ const tm=rowsMin();
+ h+='<div class="h2">かかった時間（分）</div><div class="row" style="margin-top:0"><input class="in" type="number" inputmode="numeric" placeholder="分（任意）" value="'+esc(RP.mins)+'" data-f="mins" style="flex:1;margin-top:0"><button class="btn" data-a="tmin"'+(tm?"":" disabled")+'>⏱ 足あとから転記'+(tm?"（"+tm+"分）":"")+'</button></div><p class="hint" style="margin-top:3px">足あとの時間は参考値です。直して送れます。</p>';
+ h+='<textarea rows="2" placeholder="気づいたこと（なくてもOK）" data-f="note">'+esc(RP.note)+'</textarea><div id="rw"></div>';
+ if(!CODE)h+='<div class="row"><button class="btn p big" style="flex:1" data-a="login">🔑 合言葉を入れて送る</button></div>';
+ else h+='<div class="row"><button class="btn g big" style="flex:1" id="rsend" data-a="send">✔ 完了報告を送る</button></div>';
  h+='<div class="ng-t" id="rerr">'+esc(RP.err)+'</div>';
- if(DAY.items.length){const tot=DAY.items.reduce((a,x)=>a+x.n,0),mins=(DAY.sent||[]).reduce((a,x)=>a+(x.mins||0),0),m=todayTrk().reduce((a,T)=>a+lenOf(T.pts),0);
-  h+='<div class="h2">🏁 今日のまとめ（全体の報告）</div><div class="big-n"><div>ブロック<b>'+DAY.items.length+'</b></div><div>配った枚数<b>'+tot.toLocaleString("ja-JP")+'</b></div><div>歩いた距離<b>'+kmStr(m)+'</b></div></div>'
-   +'<div class="sumbox">'+esc(summaryText())+'</div><div class="row"><button class="btn p" data-a="copy">📋 まとめをコピー（LINEなどに貼る）</button></div>'}
+ if(DAY.items.length){const tot=DAY.items.reduce((a,x)=>a+x.n,0),m=todayTrk().reduce((a,T)=>a+lenOf(T.pts),0);
+  h+='<details style="margin-top:8px"'+(RP.sent?" open":"")+'><summary class="h2" style="cursor:pointer;margin:0">🏁 今日のまとめ（全体の報告）</summary><div class="big-n" style="margin-top:6px"><div>ブロック<b>'+DAY.items.length+'</b></div><div>配った枚数<b>'+tot.toLocaleString("ja-JP")+'</b></div><div>歩いた距離<b>'+kmStr(m)+'</b></div></div>'
+   +'<div class="sumbox">'+esc(summaryText())+'</div><div class="row"><button class="btn p" data-a="copy">📋 まとめをコピー（LINEなどに貼る）</button></div></details>'}
  SP(h);$("sp").dataset.p="4";updRP()}
 function updRP(){const b=$("rsend");if(b)b.disabled=RP.busy||!repOK();const w=repWarns(),e=$("rw");if(e)e.innerHTML=w.length?'<div class="warn"><b>⚠ 念のため確認（このまま送ることもできます）</b><br>'+w.map(x=>"・"+esc(x)).join("<br>")+'</div>':""}
-function summaryText(){const d=DAY.date,tot=DAY.items.reduce((a,x)=>a+x.n,0),mins=(DAY.sent||[]).reduce((a,x)=>a+(x.mins||0),0),m=todayTrk().reduce((a,T)=>a+lenOf(T.pts),0);
+function summaryText(){const d=DAY.date,tot=DAY.items.reduce((a,x)=>a+x.n,0),mins=(DAY.sent||[]).reduce((a,x)=>a+(x.mins||0),0)||Math.round(dayMs()/60000),m=todayTrk().reduce((a,T)=>a+lenOf(T.pts),0);
  return mdOf(d)+" 配布のまとめ"+(WHO?"（"+WHO+"）":"")+"\n"+DAY.items.map(x=>x.id+"　"+x.n+"枚（"+(x.st=="完了"?"完了":"途中まで")+"）").join("\n")+"\n合計 "+tot.toLocaleString("ja-JP")+"枚"+(mins?"／"+mins+"分":"")+(m?"／歩いた距離 "+kmStr(m):"")}
 $("sp").addEventListener("input",e=>{const t=e.target,f=t.dataset.f;if(!f)return;if(f=="n")RP.rows[+t.dataset.i].n=t.value;else if(f=="mins")RP.mins=t.value;else if(f=="note")RP.note=t.value;updRP()});
 async function sendRep(){if(RP.busy||!repOK())return;RP.busy=true;RP.err="";updRP();
@@ -363,8 +373,12 @@ function act(a,t){const ds=t.dataset,i=+ds.i;
  case"mine":{const p=PLAN[i];V={mode:"plan",d:p.d,w:p.who};const ids=p.b.filter(id=>BID[id]&&stOf(BID[id])!="完了");setTG(ids);p1();fit(ids.map(id=>BID[id]),ids.length==1?17:16,18);toast("🎯 "+ids.join("・")+" を配るブロックにしました");break}
  case"s1":openStep(1);break;case"s2":openStep(2);break;case"s3":openStep(3);break;case"s4":openStep(4);break;
  case"gps":if(watch!=null)stopGPS();else startGPS(true);p2(true);break;
- case"rec":startRec().then(()=>p3());break;
- case"stop":stopRec().then(T=>{lastStop=T;if(T)RP.mins=String(T.min);p3();if(T)toast("足あとを保存しました（"+kmStr(T.m)+"）")});break;
+ case"rec":startRec().then(()=>{openStep(0);toast("記録を始めました（上のバーに時間が出ます）")});break;
+ case"pause":pauseRec();p3();toast("⏸ 一時停止しました");break;
+ case"tmin":{const t=rowsMin();if(t){RP.mins=String(t);p4();toast("⏱ "+t+"分を入れました（参考値）")}break}
+ case"zall":fit(allB(),12,17);break;
+ case"zta":fit(BLOCKS.filter(b=>!b.ex&&b.id.startsWith(ds.t+"-")),14,18);break;
+case"stop":stopRec().then(T=>{lastStop=T;RP.mins="";if(!ST)openStep(3);p3();if(T)toast("足あとを保存しました（"+kmStr(T.m)+"）")});break;
  case"draw":drawing=!drawing;draft=[];p3();render();break;
  case"du":draft.pop();render();break;case"dc":draft=[];render();break;
  case"df":{if(draft.length<2){toast("点を2つ以上打ってください");break}const bs=BLOCKS.filter(b=>!b.ex&&samp(draft,8).some(q=>inB(b,q[0],q[1]))).map(b=>b.id),l=Math.round(lenOf(draft));RNG.push({id:Date.now(),pts:draft.map(q=>[+q[0].toFixed(6),+q[1].toFixed(6)]),blocks:bs,len:l});LS("ay_rng",RNG);draft=[];drawing=false;p3();render();toast("✔ 線を保存しました（約"+l+"m・"+(bs.join("・")||"ブロック外")+"）");break}
@@ -409,7 +423,7 @@ function menu(){const un=TRK.filter(t=>t.e&&t.pts.length>1&&!t.sync).length,L=[]
   else if(k=="mn_up"){mclose();let n=0;for(const T of TRK)if(T.e&&T.pts.length>1&&!T.sync&&await uploadTrail(T))n++;toast("☁ "+n+"件 保存しました")}
   else if(k=="mn_clr"){if(!arm){arm=true;m.querySelector("span:last-child").firstChild.textContent="本当に消す（もう一度押す）";setTimeout(()=>{arm=false},3500);return}TRK=TRK.filter(t=>t==curT());RNG=[];LS("ay_trk",TRK);LS("ay_rng",RNG);mclose();render();upd();toast("消しました")}}}
 function helpModal(){MB('<h3>使い方</h3><div class="mi" style="border:0"><span class="e">🗺</span><span><b>① エリア</b><small>予定を見る・配るブロックを選ぶ（地図をタップでもOK）。決めなくても配れます</small></span></div><div class="mi"><span class="e">📍</span><span><b>② 現地</b><small>いまの場所と、目的地のブロックの中かどうかを確認</small></span></div><div class="mi"><span class="e">🚶</span><span><b>③ 配布</b><small>はじめる→歩いた道を記録。終わったら「配布をおわる」</small></span></div><div class="mi"><span class="e">📮</span><span><b>④ 報告</b><small>完了したブロックの枚数を送る。次のエリアは①へ。最後に「今日のまとめ」</small></span></div><p class="hint">順番は決まっていません。どれからでも使えます。</p>');$("mb").onclick=e=>{if(e.target.closest('[data-a="mc"]'))mclose()}}
-$("mn").onclick=menu;$("pill").onclick=nameModal;
+$("mn").onclick=menu;$("pill").onclick=()=>{if(openT())openStep(3);else nameModal()};
 /* ---- 起動 ---- */
 render();fit(allB(),12,17);upd();
 if(CODE&&APP){refreshData(true);if(showOT)loadOT()}
