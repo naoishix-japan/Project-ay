@@ -340,7 +340,7 @@ async function sendRep(){if(RP.busy||!repOK())return;RP.busy=true;RP.err="";updR
  const blocks=RP.rows.map(r=>({id:r.id,n:+r.n,st:r.st=="完了"?"完了":"一部配布"}));
  try{await api({a:"submit",entry:{type:"report",date:todayISO(),who:WHO,blocks,mins:RP.mins?Math.max(1,Math.min(999,+RP.mins)):null,tags:[],note:(RP.note.trim()+" "+trailNote()).trim(),warns:repWarns()}});
   DAY.items=DAY.items.filter(x=>!blocks.some(b=>b.id==x.id)).concat(blocks.map(b=>({id:b.id,n:b.n,st:b.st,at:Date.now()})));DAY.sent=(DAY.sent||[]).concat([{at:Date.now(),mins:RP.mins?+RP.mins:0,ids:blocks.map(b=>b.id)}]);LS("ay_day",DAY);
-  if(WHO&&!PEOPLE.includes(WHO)){PEOPLE.push(WHO);api({a:"addPerson",name:WHO}).catch(()=>{})}
+  
   TG=TG.filter(id=>!blocks.some(b=>b.id==id&&b.st=="完了"));LS("ay_tg",TG);RP={rows:[],mins:"",note:"",excl:[],sent:true,err:"",busy:false};lastStop=null;toast("送りました ✔");render();upd();p4();$("sp").scrollTop=0}
  catch(e){RP.busy=false;RP.err="送れませんでした（"+errJa(e.message)+"）。入力は消していません。";p4()}}
 async function copyText(tx){let ok=false;try{await navigator.clipboard.writeText(tx);ok=true}catch(e){const x=document.createElement("textarea");x.value=tx;x.style.cssText="position:fixed;left:0;top:0;opacity:0";document.body.appendChild(x);x.focus();x.select();try{ok=document.execCommand("copy")}catch(e2){}x.remove()}toast(ok?"✔ コピーしました":"⚠ コピーできませんでした")}
@@ -380,9 +380,9 @@ $("sp").onclick=e=>{const t=e.target.closest("[data-a]");if(t)act(t.dataset.a,t)
 const MB=h=>{$("mb").innerHTML='<button class="mx" data-a="mc" aria-label="閉じる">✕</button>'+h;$("md").classList.add("on")};
 const mclose=()=>{$("md").classList.remove("on");relayout()};
 $("md").onclick=e=>{if(e.target==$("md")||e.target.closest('[data-a="mc"]'))mclose()};
-function nameModal(){MB('<h3>だれが配りますか？</h3><div class="chips">'+PEOPLE.map(n=>'<button class="chip'+(WHO==n?" on":"")+'" data-n="'+esc(n)+'">'+esc(n)+'</button>').join("")+'</div><div class="h2">ほかの名前</div><input class="in" id="nm" maxlength="20" placeholder="名前を入力" style="margin-top:0"><div class="row"><button class="btn p" id="nmok">この名前にする</button></div><p class="hint">名前を入れると、一覧に加わります。</p>');
+function nameModal(){MB('<h3>だれが配りますか？</h3><div class="chips">'+PEOPLE.map(n=>'<button class="chip'+(WHO==n?" on":"")+'" data-n="'+esc(n)+'">'+esc(n)+'</button>').join("")+'</div>'+(ROLE=="admin"?'<div class="h2">一覧に名前を足す（管理者）</div><input class="in" id="nm" maxlength="20" placeholder="名前を入力" style="margin-top:0"><div class="row"><button class="btn p" id="nmok">足してこの名前にする</button></div>':'<p class="hint">一覧にない名前は、管理者が入力アプリの「名前の管理」で足します。</p>'));
  $("mb").onclick=e=>{if(e.target.closest('[data-a="mc"]'))return mclose();const c=e.target.closest("[data-n]");if(c)setWho(c.dataset.n);if(e.target.id=="nmok"){const v=$("nm").value.trim();if(v)setWho(v)}}}
-function setWho(n){WHO=n;LS("ay_who",WHO);if(CODE&&!PEOPLE.includes(n)){PEOPLE.push(n);api({a:"addPerson",name:n}).catch(()=>{})}mclose();upd();if(ST==1)p1();toast("👤 "+n+" さん")}
+function setWho(n){WHO=n;LS("ay_who",WHO);if(CODE&&ROLE=="admin"&&!PEOPLE.includes(n)){PEOPLE.push(n);api({a:"addPerson",name:n}).catch(()=>{})}mclose();upd();if(ST==1)p1();toast("👤 "+n+" さん")}
 function loginModal(){MB('<h3>🔑 合言葉</h3>'+(CODE?'<p class="ok-t">ログイン中'+(ROLE=="admin"?"（管理者）":"")+'</p><div class="row"><button class="btn" id="lo">ログアウト</button></div>':(APP?'<p class="hint">チームの合言葉を入れると、予定の表示と、完了報告・足あとの送信ができます。</p><input class="in" id="cd" type="password" placeholder="合言葉" autocomplete="current-password"><label style="display:block;margin-top:8px;font-size:13px"><input type="checkbox" id="rm" checked> この端末では覚える</label><div class="row"><button class="btn p" id="lg">入る</button></div><div class="ng-t" id="le"></div>':'<p class="hint">入力アプリのURLが分かりません。<b>入力アプリの「🗺 地図」から開く</b>と、つながります。</p>')));
  $("mb").onclick=async e=>{if(e.target.closest('[data-a="mc"]'))return mclose();
   if(e.target.id=="lo"){CODE="";ROLE="";LSdel("ay_code");PLAN=[{d:"12/4",wd:"金",iso:"",time:"",who:"",b:["B04-01","B04-02","B04-03"]},{d:"12/5",wd:"土",iso:"",time:"",who:"",b:["B01-10","B01-19","B01-07","B01-17","B01-11","B01-15","B01-16"]}];applyPlan();OT=[];mclose();upd();render();toast("ログアウトしました")}
