@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #pill small{display:block;font-weight:600;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pill.rec{background:#fff1ee;color:#b3261e}
 #legend{position:fixed;left:10px;top:62px;z-index:12;background:rgba(255,255,255,.92);border-radius:10px;padding:4px 8px;font-size:11px;display:flex;gap:8px;font-weight:700;pointer-events:none}
-#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px;vertical-align:-1px}
+#legend i{display:inline-block;box-sizing:border-box;width:11px;height:11px;border-radius:3px;margin-right:3px;vertical-align:-1px}
 #ctl{position:fixed;right:10px;top:62px;z-index:12;display:grid;gap:8px}
 #ctl .fab small{display:block;font-size:9.5px;font-weight:700;line-height:1;margin-top:1px}
 #ctl .fab{font-size:20px;gap:0}.fab.off{background:#e8590c;color:#fff}
@@ -73,6 +73,7 @@ textarea,.in{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px so
 /* 選んだブロック */
 #info{position:fixed;left:10px;right:10px;bottom:calc(var(--sh) + 8px);z-index:14;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.3);padding:7px 10px;display:none}#info .btn{min-height:36px;font-size:13px}
 #info .t{font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center}#info .t button.x{margin-left:auto;border:0;background:#eef2ee;border-radius:50%;width:30px;height:30px}
+#info .stl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:700;margin:3px 0 5px}#info .stl span:not(.stb){font-weight:600;color:var(--sub)}#info .stb{border-radius:8px;padding:2px 9px;font-size:14px;font-weight:800}
 #info .d{font-size:12.5px;color:var(--sub);margin-top:2px}
 /* モーダル */
 #md{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none;align-items:flex-end;justify-content:center}#md.on{display:flex}
@@ -83,7 +84,7 @@ textarea,.in{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px so
 </style></head><body>
 <div id="map"><div id="tiles"></div><svg id="svg"></svg><div class="ov acc" id="ova" style="display:none"></div><div class="ov me" id="ovm" style="display:none"></div></div>
 <div id="top"><button class="fab" id="mn" aria-label="メニュー">☰</button><button id="pill"><span id="pt">配布マップ</span><small id="ps"></small></button></div>
-<div id="legend"><span><i style="background:#2e9e6b"></i>完了</span><span><i style="background:#3b82c4"></i>予定</span><span><i style="background:#f2a23a"></i>配布中</span><span><i style="background:#b8c2bd"></i>未着手</span><span><i style="background:#8e7cc3"></i>アスク社委託</span></div>
+<div id="legend"><span><i style="background:rgba(194,24,91,.35);border:1.5px solid #c2185b"></i>選んだ町</span><span><i style="border:1.5px dashed #8f9894"></i>対象外</span><span style="font-weight:600;color:#5a6660">ブロックを押すと配布状況</span></div>
 <div id="ctl"><button class="fab" id="zi" aria-label="拡大">＋</button><button class="fab" id="zo" aria-label="縮小">－</button><button class="fab" id="zm" aria-label="自分を中心に">◎<small>自分</small></button><button class="fab" id="za" aria-label="全ブロック">⛶<small>全体</small></button></div>
 <div class="att">地理院タイル</div>
 <div id="info"></div>
@@ -140,7 +141,9 @@ function inRing(r,x,y){let t=false;for(let i=0,j=r.length-1;i<r.length;j=i++){co
 function hit(lat,lon){let f=null;for(const b of BLOCKS){if(lon<b.bb[0]||lon>b.bb[2]||lat<b.bb[1]||lat>b.bb[3])continue;if(b.g.some(p=>inRing(p[0],lon,lat))){if(!f||!b.ex)f=b}}return f}
 function distTo(b,lat,lon){let m=1e9;b.g.forEach(p=>{const r=p[0];for(let i=0;i<r.length-1;i++){const ax=(r[i][0]-lon)*KX,ay=(r[i][1]-lat)*KY,bx=(r[i+1][0]-lon)*KX,by=(r[i+1][1]-lat)*KY,dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/l)):0;m=Math.min(m,Math.hypot(ax+t*dx,ay+t*dy))}});return m}
 function nearest(lat,lon,list){let best=null,bd=1e9;for(const b of(list||allB())){const d=distTo(b,lat,lon);if(d<bd){bd=d;best=b}}return best?{b:best,d:bd}:null}
-const colorOf=b=>{const s=stOf(b);return b.exr?["rgba(142,124,195,.18)","#7e6bb8"]:b.ex?["rgba(120,120,120,.12)","#9aa3a0"]:(b.pd&&s!="完了")?["rgba(59,130,196,.38)","#245a8d"]:s=="完了"?["rgba(46,158,107,.38)","#1b6b47"]:s=="配布中"?["rgba(242,162,58,.42)","#b8741a"]:["rgba(150,160,155,.22)","#7d8883"]};
+/* 地図の色は「選んだ町」だけ。配布の状況はブロックを押したときに文字で出す */
+const inT=b=>!!selTown&&b.id.startsWith(selTown+"-");
+const colorOf=b=>inT(b)?(b.ex?["rgba(194,24,91,.10)","#c2185b"]:["rgba(194,24,91,.30)","#c2185b"]):b.ex?["rgba(0,0,0,0)","#8f9894"]:["rgba(255,255,255,.10)","#3f4a45"];
 const no=b=>b.id.slice(-2).replace(/^X/,"外");
 /* 画面の「見えている部分」の中心（上のバーと下のシートをよける） */
 const sheetH=()=>$("sheet").offsetHeight+($("info").style.display=="block"?$("info").offsetHeight+14:0);
@@ -152,10 +155,10 @@ function render(){
  Object.keys(cache).forEach(k=>{if(!need[k]){cache[k].remove();delete cache[k]}});
  const P=(lon,lat)=>[wx(lon,Z)-ox,wy(lat,Z)-oy];
  let s="";
- const inT=b=>selTown&&b.id.startsWith(selTown+"-");let tD="";
+ let tD="";
  BLOCKS.forEach(b=>{if(!shown(b))return;const[f,k]=colorOf(b),sel=b.id==selId,tg=TG.includes(b.id),pl=isPl(b),it=inT(b),dim=selTown&&!it&&!tg&&!sel;
   const d=b.g.map(p=>"M"+p[0].map(q=>P(q[0],q[1]).map(v=>v.toFixed(1)).join(",")).join("L")+"Z").join("");if(it)tD+=d;
-  s+='<path d="'+d+'" fill="'+f+'" stroke="'+(tg?"#e8590c":sel?"#000":k)+'" stroke-width="'+(tg?5:sel?3.5:dim?0.8:pl?2.5:1.5)+'"'+(dim?' stroke-opacity=".45"':'')+(b.ex?' stroke-dasharray="5 4"':'')+' stroke-linejoin="round"/>'});
+  s+='<path d="'+d+'" fill="'+(sel?"rgba(255,193,7,.45)":f)+'" stroke="'+(tg?"#e8590c":sel?"#000":k)+'" stroke-width="'+(tg?5:sel?3.5:dim?0.8:it?1.8:1.3)+'"'+(dim?' stroke-opacity=".45"':'')+(b.ex?' stroke-dasharray="5 4"':'')+' stroke-linejoin="round"/>'});
  /* 選んだ町：町の外側の境界線だけを太く（中のブロックの線はそのまま） */
  if(tD)s+='<defs><mask id="tmk" maskUnits="userSpaceOnUse" x="-99999" y="-99999" width="199999" height="199999"><rect x="-99999" y="-99999" width="199999" height="199999" fill="#fff"/><path d="'+tD+'" fill="#000"/></mask></defs><path d="'+tD+'" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" mask="url(#tmk)" opacity=".9"/><path d="'+tD+'" fill="none" stroke="#c2185b" stroke-width="9" stroke-linejoin="round" mask="url(#tmk)"/>';
  if(Z>=14)BLOCKS.forEach(b=>{if(!shown(b))return;if(b.ex&&Z<(b.exr?15:17))return;const[a,c]=P(b.ct[0],b.ct[1]);if(a<-20||a>W+20||c<-20||c>H+20)return;const big=Z>=16,tg=TG.includes(b.id);
@@ -286,10 +289,13 @@ addEventListener("resize",()=>relayout());
 
 /* ---- ブロックをタップ ---- */
 function pick(b){selId=b?b.id:"";showInfo();render()}
+const ST_C={"完了":["#e3f4ea","#1b6b47"],"配布中":["#fff1dc","#9a5b0c"],"未着手":["#eef1ef","#4b5853"],"対象外":["#f1eef8","#5b4a99"]};
 function showInfo(){const f=$("info"),b=BID[selId];if(!b){f.style.display="none";return}
- const tg=TG.includes(b.id),s=stOf(b);
- f.style.display="block";f.innerHTML='<div class="t">'+esc(b.id)+'<span style="font-weight:600;font-size:13px;color:var(--sub)">'+esc(s)+"・約"+b.n+"枚"+(b.pd&&s!="完了"?"・📅"+esc(b.pd)+(b.pw?"（"+esc(b.pw)+"）":""):"")+'</span><button class="x" data-a="ix" aria-label="閉じる">✕</button></div>'
-  +(s=="完了"?'<div class="d">完了済みです</div>':'<div class="row"><button class="btn '+(tg?"o":"p")+'" data-a="tg" data-id="'+b.id+'">'+(tg?"🎯 配るブロックから外す":"🎯 ここを配る（目的地にする）")+'</button><button class="btn" data-a="zb" data-id="'+b.id+'">🔍 拡大</button></div>')}
+ const tg=TG.includes(b.id),s=b.ex?"対象外":stOf(b),c=ST_C[s]||ST_C["未着手"],pl=b.pd&&s!="完了"&&!b.ex;
+ const tag='<span class="stb" style="background:'+c[0]+';color:'+c[1]+'">'+esc(s)+'</span>';
+ f.style.display="block";f.innerHTML='<div class="t">'+esc(b.id)+'<span style="font-weight:600;font-size:13px;color:var(--sub)">'+esc(b.town)+(b.n?"・約"+b.n+"枚":"")+'</span><button class="x" data-a="ix" aria-label="閉じる">✕</button></div>'
+  +'<div class="stl">配布状況 '+tag+(b.ex?'<span>'+esc(b.exr||"このブロックは配りません")+'</span>':pl?'<span>📅 予定 '+esc(b.pd)+(b.pw?"（"+esc(b.pw)+"）":"")+'</span>':s=="未着手"?'<span>予定はまだありません</span>':'')+'</div>'
+  +(b.ex||s=="完了"?'':'<div class="row"><button class="btn '+(tg?"o":"p")+'" data-a="tg" data-id="'+b.id+'">'+(tg?"🎯 配るブロックから外す":"🎯 ここを配る（目的地にする）")+'</button><button class="btn" data-a="zb" data-id="'+b.id+'">🔍 拡大</button></div>')}
 $("info").onclick=e=>{const t=e.target.closest("[data-a]");if(!t)return;act(t.dataset.a,t)};
 function setTG(a){TG=a;LS("ay_tg",TG);upd();render();if(ST==1)p1();if(ST==4)p4()}
 
