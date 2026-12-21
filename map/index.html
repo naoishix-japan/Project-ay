@@ -85,7 +85,7 @@ textarea,.in{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px so
 </style></head><body>
 <div id="map"><div id="gmap"></div><div id="tiles"></div><svg id="svg"></svg><div class="ov acc" id="ova" style="display:none"></div><div class="ov me" id="ovm" style="display:none"></div></div>
 <div id="top"><button class="fab" id="mn" aria-label="メニュー">☰</button><button id="pill"><span id="pt">配布マップ</span><small id="ps"></small></button></div>
-<div id="legend"><span><i style="background:rgba(79,195,247,.45);border:1.5px solid #0288d1"></i>選んだ町</span><span><i style="border:1.5px dashed #8f9894"></i>対象外</span><span style="font-weight:600;color:#5a6660">ブロックを押すと配布状況</span></div>
+<div id="legend"><span><i style="background:rgba(79,195,247,.2);border:1.5px solid #0288d1"></i>選んだ町</span><span><i style="border:1.5px dashed #8f9894"></i>対象外</span><span style="font-weight:600;color:#5a6660">ブロックを押すと配布状況</span></div>
 <div id="ctl"><button class="fab" id="zi" aria-label="拡大">＋</button><button class="fab" id="zo" aria-label="縮小">－</button><button class="fab" id="zm" aria-label="自分を中心に">◎<small>自分</small></button><button class="fab" id="za" aria-label="全ブロック">⛶<small>全体</small></button><button class="fab" id="zt" aria-label="航空写真に切り替え">🛰<small>写真</small></button></div>
 <div class="att">地理院タイル</div>
 <div id="info"></div>
@@ -144,7 +144,7 @@ function distTo(b,lat,lon){let m=1e9;b.g.forEach(p=>{const r=p[0];for(let i=0;i<
 function nearest(lat,lon,list){let best=null,bd=1e9;for(const b of(list||allB())){const d=distTo(b,lat,lon);if(d<bd){bd=d;best=b}}return best?{b:best,d:bd}:null}
 /* 地図の色は「選んだ町」だけ。配布の状況はブロックを押したときに文字で出す */
 const inT=b=>!!selTown&&b.id.startsWith(selTown+"-");
-const colorOf=b=>inT(b)?(b.ex?["rgba(79,195,247,.14)","#0288d1"]:["rgba(79,195,247,.38)","#0288d1"]):b.ex?["rgba(0,0,0,0)","#8f9894"]:["rgba(255,255,255,.10)","#3f4a45"];
+const colorOf=b=>inT(b)?(b.ex?["rgba(79,195,247,.06)","#0288d1"]:["rgba(79,195,247,.16)","#0288d1"]):b.ex?["rgba(0,0,0,0)","#8f9894"]:["rgba(255,255,255,.10)","#3f4a45"];
 const no=b=>b.id.slice(-2).replace(/^X/,"外");
 /* 画面の「見えている部分」の中心（上のバーと下のシートをよける） */
 const sheetH=()=>$("sheet").offsetHeight+($("info").style.display=="block"?$("info").offsetHeight+14:0);
@@ -162,9 +162,9 @@ function render(){
  let tD="";
  BLOCKS.forEach(b=>{if(!shown(b))return;const[f,k]=colorOf(b),sel=b.id==selId,tg=TG.includes(b.id),pl=isPl(b),it=inT(b),dim=selTown&&!it&&!tg&&!sel;
   const d=b.g.map(p=>"M"+p[0].map(q=>P(q[0],q[1]).map(v=>v.toFixed(1)).join(",")).join("L")+"Z").join("");if(it)tD+=d;
-  s+='<path d="'+d+'" fill="'+(sel?"rgba(255,193,7,.45)":f)+'" stroke="'+(tg?"#e8590c":sel?"#000":k)+'" stroke-width="'+(tg?5:sel?3.5:dim?0.8:it?1.8:1.3)+'"'+(dim?' stroke-opacity=".45"':'')+(b.ex?' stroke-dasharray="5 4"':'')+' stroke-linejoin="round"/>'});
+  s+='<path d="'+d+'" fill="'+(sel?"rgba(255,193,7,.25)":f)+'" stroke="'+(tg?"#e8590c":sel?"#000":k)+'" stroke-width="'+(tg?5:sel?3.5:dim?0.8:it?1.8:1.3)+'"'+(dim?' stroke-opacity=".45"':'')+(b.ex?' stroke-dasharray="5 4"':'')+' stroke-linejoin="round"/>'});
  /* 選んだ町：町の外側の境界線だけを太く（中のブロックの線はそのまま） */
- if(tD)s+='<defs><mask id="tmk" maskUnits="userSpaceOnUse" x="-99999" y="-99999" width="199999" height="199999"><rect x="-99999" y="-99999" width="199999" height="199999" fill="#fff"/><path d="'+tD+'" fill="#000"/></mask></defs><path d="'+tD+'" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" mask="url(#tmk)" opacity=".9"/><path d="'+tD+'" fill="none" stroke="#0277bd" stroke-width="9" stroke-linejoin="round" mask="url(#tmk)"/>';
+ if(tD)s+='<defs><mask id="tmk" maskUnits="userSpaceOnUse" x="-99999" y="-99999" width="199999" height="199999"><rect x="-99999" y="-99999" width="199999" height="199999" fill="#fff"/><path d="'+tD+'" fill="#000"/></mask></defs><path d="'+tD+'" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" mask="url(#tmk)" opacity=".9"/><path d="'+tD+'" fill="none" stroke="#0277bd" stroke-width="6" stroke-linejoin="round" mask="url(#tmk)"/>';
  if(Z>=14)BLOCKS.forEach(b=>{if(!shown(b))return;if(b.ex&&Z<(b.exr?15:17))return;const[a,c]=P(b.ct[0],b.ct[1]);if(a<-20||a>W+20||c<-20||c>H+20)return;const big=Z>=16,tg=TG.includes(b.id);
   s+='<text x="'+a.toFixed(1)+'" y="'+c.toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="'+(big?15:12)+'" font-weight="800" fill="#10202a" stroke="#fff" stroke-width="3" paint-order="stroke">'+(tg?"🎯":"")+no(b)+'</text>'+(b.exr&&Z>=16?'<text x="'+a.toFixed(1)+'" y="'+(c+15).toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6a56a8" stroke="#fff" stroke-width="3" paint-order="stroke">委託</text>':'')+(Z>=16&&isPl(b)?'<text x="'+a.toFixed(1)+'" y="'+(c+15).toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="#245a8d" stroke="#fff" stroke-width="3" paint-order="stroke">'+esc(b.pd+(b.pw?" "+nk(b.pw):""))+'</text>':'')});
  s+=trkSvg(P);svg.innerHTML=s;

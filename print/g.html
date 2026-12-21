@@ -63,11 +63,11 @@ function page(kind,b){
  const vis=BLOCKS.filter(x=>x.bb[2]>lonOf(ox,z)&&x.bb[0]<lonOf(ox+W,z)&&x.bb[3]>latOf(oy+H,z)&&x.bb[1]<latOf(oy,z));
  const lab=(x,y,t1,t2,big,col)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+big+'" font-weight="800" fill="'+col+'" stroke="#fff" stroke-width="4" paint-order="stroke">'+esc(t1)+'</text>'+(t2?'<text x="'+x+'" y="'+(+y+big*.95)+'" text-anchor="middle" font-size="'+Math.round(big*.8)+'" font-weight="800" fill="'+col+'" stroke="#fff" stroke-width="4" paint-order="stroke">'+esc(t2)+'</text>':'');
  if(kind=="ov"){
-  vis.forEach(x=>{const ex=x.ex;s+='<path d="'+path(x)+'" fill="'+(ex?'url(#hx'+PG.length+')':x.id.startsWith(T[0])?'rgba(26,79,179,.10)':'none')+'" stroke="'+(ex?'#8f9894':x.id.startsWith(T[0])?'#1a4fb3':'#8aa1c9')+'" stroke-width="'+(ex?1.5:x.id.startsWith(T[0])?2.6:1.2)+'"'+(ex||!x.id.startsWith(T[0])?' stroke-dasharray="6 4"':'')+' stroke-linejoin="round"/>'});
+  vis.forEach(x=>{const ex=x.ex;s+='<path d="'+path(x)+'" fill="'+(ex?'url(#hx'+PG.length+')':x.id.startsWith(T[0])?'rgba(26,79,179,.05)':'none')+'" stroke="'+(ex?'#8f9894':x.id.startsWith(T[0])?'#1a4fb3':'#8aa1c9')+'" stroke-width="'+(ex?1.5:x.id.startsWith(T[0])?2.6:1.2)+'"'+(ex||!x.id.startsWith(T[0])?' stroke-dasharray="6 4"':'')+' stroke-linejoin="round"/>'});
   vis.forEach(x=>{if(!x.id.startsWith(T[0]))return;const[a,c]=P(x.ct[0],x.ct[1]);s+=x.ex?lab(a,c,x.id.slice(-2).replace(/^X/,"外"),"対象外",12,"#6b7572"):lab(a,c,no(x),x.n+"枚",17,"#10307a")})}
  else{
   vis.forEach(x=>{if(x.id==b.id)return;s+='<path d="'+path(x)+'" fill="'+(x.ex?'url(#hx'+PG.length+')':'none')+'" stroke="'+(x.ex?'#8f9894':'#5b7fc4')+'" stroke-width="1.4" stroke-dasharray="6 4" stroke-linejoin="round"/>'});
-  s+='<path d="'+path(b)+'" fill="rgba(26,79,179,.08)" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-opacity=".85"/><path d="'+path(b)+'" fill="none" stroke="#1a4fb3" stroke-width="5" stroke-linejoin="round"/>';
+  s+='<path d="'+path(b)+'" fill="rgba(26,79,179,.04)" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-opacity=".85"/><path d="'+path(b)+'" fill="none" stroke="#1a4fb3" stroke-width="5" stroke-linejoin="round"/>';
   vis.forEach(x=>{if(x.id==b.id)return;const[a,c]=P(x.ct[0],x.ct[1]);if(a<10||a>W-10||c<10||c>H-10)return;s+=lab(a,c,x.id,x.ex?"対象外":"",12,x.ex?"#6b7572":"#3d5f9e")})}
  const mpp=156543.03392*Math.cos((bb[1]+bb[3])/2*Math.PI/180)/Math.pow(2,z),nice=[25,50,100,200,500,1000].find(v=>v/mpp>=80)||1000;
  const idx=PG.length,sh=document.createElement("div");sh.className="sheet";
