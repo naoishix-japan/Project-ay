@@ -363,18 +363,23 @@ function p4(){syncRows();let h="";
  h+='<div class="row"><button class="btn" data-a="addb">＋ ブロックを足す</button></div>';
  const tm=rowsMin();
  h+='<div class="h2">かかった時間（分）</div><div class="row" style="margin-top:0"><input class="in" type="number" inputmode="numeric" placeholder="分（任意）" value="'+esc(RP.mins)+'" data-f="mins" style="flex:1;margin-top:0"><button class="btn" data-a="tmin"'+(tm?"":" disabled")+'>⏱ 足あとから転記'+(tm?"（"+tm+"分）":"")+'</button></div><p class="hint" style="margin-top:3px">足あとの時間は参考値です。直して送れます。</p>';
- h+='<textarea rows="2" placeholder="気づいたこと（なくてもOK）" data-f="note">'+esc(RP.note)+'</textarea><div id="rw"></div>';
- if(!CODE)h+='<div class="row"><button class="btn p big" style="flex:1" data-a="login">🔑 合言葉を入れて送る</button></div>';
- else h+='<div class="row"><button class="btn g big" style="flex:1" id="rsend" data-a="send">✔ 完了報告を送る</button></div>';
+ h+='<textarea rows="2" placeholder="メモ（なくてもOK）" data-f="note">'+esc(RP.note)+'</textarea><div id="rw"></div>';
+ /* 報告の送信は「かんたん入力」に一本化（持って出たチラシ＝在庫の記録・日付・気づいたこと・写真・複数人はそちらで入れる） */
+ if(!APP)h+='<p class="hint">入力アプリの「🗺 地図」から開くと、ここで入れた内容をかんたん入力に引き継げます。</p>';
+ else h+='<div class="row"><button class="btn g big" style="flex:1" id="rsend" data-a="handoff">📝 かんたん入力で報告する →</button></div><p class="hint" style="margin-top:3px">ブロック・枚数・状況・時間・名前・メモを引き継ぎます。<b>持って出たチラシ（在庫）</b>・日付・気づいたこと・写真は、かんたん入力で入れて送信してください。</p>';
  h+='<div class="ng-t" id="rerr">'+esc(RP.err)+'</div>';
  if(DAY.items.length){const tot=DAY.items.reduce((a,x)=>a+x.n,0),m=todayTrk().reduce((a,T)=>a+lenOf(T.pts),0);
   h+='<details style="margin-top:8px"'+(RP.sent?" open":"")+'><summary class="h2" style="cursor:pointer;margin:0">🏁 今日のまとめ（全体の報告）</summary><div class="big-n" style="margin-top:6px"><div>ブロック<b>'+DAY.items.length+'</b></div><div>配った枚数<b>'+tot.toLocaleString("ja-JP")+'</b></div><div>歩いた距離<b>'+kmStr(m)+'</b></div></div>'
    +'<div class="sumbox">'+esc(summaryText())+'</div><div class="row"><button class="btn p" data-a="copy">📋 まとめをコピー（LINEなどに貼る）</button></div></details>'}
  SP(h);$("sp").dataset.p="4";updRP()}
-function updRP(){const b=$("rsend");if(b)b.disabled=RP.busy||!repOK();const w=repWarns(),e=$("rw");if(e)e.innerHTML=w.length?'<div class="warn"><b>⚠ 念のため確認（このまま送ることもできます）</b><br>'+w.map(x=>"・"+esc(x)).join("<br>")+'</div>':""}
+function updRP(){const b=$("rsend");if(b)b.disabled=!RP.rows.length;const w=repWarns(),e=$("rw");if(e)e.innerHTML=w.length?'<div class="warn"><b>⚠ 念のため確認（このまま送ることもできます）</b><br>'+w.map(x=>"・"+esc(x)).join("<br>")+'</div>':""}
 function summaryText(){const d=DAY.date,tot=DAY.items.reduce((a,x)=>a+x.n,0),mins=(DAY.sent||[]).reduce((a,x)=>a+(x.mins||0),0)||Math.round(dayMs()/60000),m=todayTrk().reduce((a,T)=>a+lenOf(T.pts),0);
  return mdOf(d)+" 配布のまとめ"+(WHO?"（"+WHO+"）":"")+"\n"+DAY.items.map(x=>x.id+"　"+x.n+"枚（"+(x.st=="完了"?"完了":"途中まで")+"）").join("\n")+"\n合計 "+tot.toLocaleString("ja-JP")+"枚"+(mins?"／"+mins+"分":"")+(m?"／歩いた距離 "+kmStr(m):"")}
 $("sp").addEventListener("input",e=>{const t=e.target,f=t.dataset.f;if(!f)return;if(f=="n")RP.rows[+t.dataset.i].n=t.value;else if(f=="mins")RP.mins=t.value;else if(f=="note")RP.note=t.value;updRP()});
+function handoffURL(){const r=RP.rows.map(x=>x.id+"."+(Number.isInteger(+x.n)&&+x.n>0?Math.min(9999,+x.n):0)+"."+(x.st=="一部配布"?"P":"C")).join(",");
+ const q=new URLSearchParams({r});const m=RP.mins?Math.max(1,Math.min(999,Math.round(+RP.mins))):0;if(m)q.set("m",m);if(WHO)q.set("w",WHO);
+ const n=(RP.note.trim()+" "+trailNote()).trim().slice(0,300);if(n)q.set("n",n);return APP+(APP.indexOf("?")>=0?"&":"?")+q.toString()}
+function handoff(){if(!APP||!RP.rows.length)return;const w=window.open(handoffURL(),"_blank");if(!w)location.href=handoffURL();else toast("📝 かんたん入力を開きました。持って出たチラシを入れて送信してください")}
 async function sendRep(){if(RP.busy||!repOK())return;RP.busy=true;RP.err="";updRP();
  const blocks=RP.rows.map(r=>({id:r.id,n:+r.n,st:r.st=="完了"?"完了":"一部配布"}));
  try{await api({a:"submit",entry:{type:"report",date:todayISO(),who:WHO,blocks,mins:RP.mins?Math.max(1,Math.min(999,+RP.mins)):null,tags:[],note:(RP.note.trim()+" "+trailNote()).trim(),warns:repWarns()}});
@@ -416,6 +421,7 @@ case"stop":stopRec().then(T=>{lastStop=T;RP.mins="";if(!ST)openStep(3);p3();if(T
  case"est":RP.rows[i].n=String(RP.rows[i].est);p4();break;
  case"st":RP.rows[i].st=ds.v;p4();break;
  case"addb":blockModal();break;
+ case"handoff":handoff();break;
  case"send":sendRep();break;
  case"copy":copyText(summaryText());break}}
 $("sp").onclick=e=>{const t=e.target.closest("[data-a]");if(t)act(t.dataset.a,t)};
