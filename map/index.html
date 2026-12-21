@@ -184,7 +184,7 @@ map.addEventListener("pointerup",up);map.addEventListener("pointercancel",up);
 $("zi").onclick=()=>{if(Z<(GM?20:19)){Z++;render()}};$("zo").onclick=()=>{if(Z>(GM?11:12)){Z--;render()}};
 /* ---- Googleマップ（APIキーがあるときだけ。ないときは国土地理院の地図） ---- */
 /* APIキー（naoishix-japan.github.io だけで使えるよう Google 側で制限してあるもの） */
-const GKEY_FIX="";
+const GKEY_FIX="AIzaSyANowddi8T3h88IMUtVxvCOX96lAp8G12c";
 const GKEY=(()=>{const q=new URLSearchParams(location.search).get("gk");if(q)LS("ay_gk",q);return GKEY_FIX||q||LS("ay_gk")||""})();
 let GM=null,gOv=null,gZ=null,gC=null;
 const gmProj=()=>gOv&&gOv.getProjection();

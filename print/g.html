@@ -34,7 +34,7 @@ const BLOCKS=[{"id":"B01-X3","town":"東浅川町","n":0,"ex":true,"g":[[[[139.2
 const APPURL="https://script.google.com/macros/s/AKfycbwhTiHPJ5Xf59oD_aiYFTbaH7nFvcnAWornFy07FW1SVw2Iu0wNMiCmbGArV42jpUbOfA/exec";
 const TOWNS=[["B01","東浅川町"],["B02","初沢町"],["B03","高尾町"],["B04","廿里町"],["F01","西寺方町"]];
 /* APIキー（naoishix-japan.github.io だけで使えるよう Google 側で制限してあるもの）。空なら国土地理院の地図で作る */
-const GKEY_FIX="";
+const GKEY_FIX="AIzaSyANowddi8T3h88IMUtVxvCOX96lAp8G12c";
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const q=new URLSearchParams(location.search);let GKEY=GKEY_FIX||q.get("gk")||"";try{if(q.get("gk"))localStorage.setItem("ay_gk",JSON.stringify(q.get("gk")));if(!GKEY)GKEY=JSON.parse(localStorage.getItem("ay_gk")||'""')}catch(e){}
 const T=(TOWNS.find(t=>t[0]==(q.get("t")||"").toUpperCase())||TOWNS[0]);
