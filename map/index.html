@@ -9,7 +9,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #map{position:fixed;inset:0;overflow:hidden;background:#dfe5e0;touch-action:none;cursor:grab;user-select:none}
 #tiles{position:absolute;left:0;top:0}
 #tiles img{position:absolute;width:256px;height:256px;display:block;-webkit-user-drag:none;pointer-events:none}
-#svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#gmap{position:absolute;left:0;right:0;top:0;bottom:var(--sh)}body.gm #tiles,body.gm .att{display:none}body.gm #map{cursor:default}#zt{display:none}body.gm #zt{display:flex}
 .ov{position:absolute;left:0;top:0;pointer-events:none}
 .me{width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.35)}
 .acc{border-radius:50%;background:rgba(26,115,232,.15);border:1px solid rgba(26,115,232,.45)}
@@ -82,10 +83,10 @@ textarea,.in{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px so
 .mi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:#fff;padding:13px 4px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}.mi small{display:block;color:var(--sub);font-weight:500;font-size:12px}.mi span.e{font-size:22px;width:30px;text-align:center}
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#1d2a2f;color:#fff;padding:9px 14px;border-radius:12px;font-weight:700;font-size:13.5px;z-index:50;display:none;max-width:90vw;text-align:center}
 </style></head><body>
-<div id="map"><div id="tiles"></div><svg id="svg"></svg><div class="ov acc" id="ova" style="display:none"></div><div class="ov me" id="ovm" style="display:none"></div></div>
+<div id="map"><div id="gmap"></div><div id="tiles"></div><svg id="svg"></svg><div class="ov acc" id="ova" style="display:none"></div><div class="ov me" id="ovm" style="display:none"></div></div>
 <div id="top"><button class="fab" id="mn" aria-label="メニュー">☰</button><button id="pill"><span id="pt">配布マップ</span><small id="ps"></small></button></div>
 <div id="legend"><span><i style="background:rgba(79,195,247,.45);border:1.5px solid #0288d1"></i>選んだ町</span><span><i style="border:1.5px dashed #8f9894"></i>対象外</span><span style="font-weight:600;color:#5a6660">ブロックを押すと配布状況</span></div>
-<div id="ctl"><button class="fab" id="zi" aria-label="拡大">＋</button><button class="fab" id="zo" aria-label="縮小">－</button><button class="fab" id="zm" aria-label="自分を中心に">◎<small>自分</small></button><button class="fab" id="za" aria-label="全ブロック">⛶<small>全体</small></button></div>
+<div id="ctl"><button class="fab" id="zi" aria-label="拡大">＋</button><button class="fab" id="zo" aria-label="縮小">－</button><button class="fab" id="zm" aria-label="自分を中心に">◎<small>自分</small></button><button class="fab" id="za" aria-label="全ブロック">⛶<small>全体</small></button><button class="fab" id="zt" aria-label="航空写真に切り替え">🛰<small>写真</small></button></div>
 <div class="att">地理院タイル</div>
 <div id="info"></div>
 <div id="sheet"><div id="shb"><button id="shs" aria-label="操作画面の大きさ">⇕ 大きく</button><span class="gr"><i></i></span><button id="shc" aria-label="操作画面をたたむ">▾ たたむ</button></div><div id="sp"></div><nav id="steps"><button data-s="1"><span>🗺</span>① エリア</button><button data-s="2"><span>📍</span>② 現地</button><button data-s="3"><span>🚶</span>③ 配布</button><button data-s="4"><span>📮</span>④ 報告</button></nav></div>
@@ -149,10 +150,13 @@ const no=b=>b.id.slice(-2).replace(/^X/,"外");
 const sheetH=()=>$("sheet").offsetHeight+($("info").style.display=="block"?$("info").offsetHeight+14:0);
 const OFF=()=>{const W=map.clientWidth,H=map.clientHeight,top=62,bot=H-$("sheet").offsetHeight;return[W/2,(top+bot)/2,W,H,top,bot]};
 function render(){
- const[CX,CY,W,H]=OFF(),cx=wx(C.lon,Z),cy=wy(C.lat,Z),ox=cx-CX,oy=cy-CY,n=Math.pow(2,Z),TZ=Math.min(Z,18),sc=Math.pow(2,Z-TZ),T=TS*sc;
- const x0=Math.floor(ox/T),x1=Math.floor((ox+W)/T),y0=Math.floor(oy/T),y1=Math.floor((oy+H)/T),nT=Math.pow(2,TZ),need={};
+ const[CX,CY,W,H]=OFF();
+ /* Googleマップ版：コードが Z/C を変えたら Google に伝え、そうでなければ Google の表示に合わせる */
+ if(GM&&gmProj()){if(Z!==gZ||C!==gC)gmPush(CX,CY,W);else gmPull(CX,CY);gZ=Z;gC=C}
+ const cx=wx(C.lon,Z),cy=wy(C.lat,Z),ox=cx-CX,oy=cy-CY,n=Math.pow(2,Z),TZ=Math.min(Z,18),sc=Math.pow(2,Z-TZ),T=TS*sc;
+ if(!GM){const x0=Math.floor(ox/T),x1=Math.floor((ox+W)/T),y0=Math.floor(oy/T),y1=Math.floor((oy+H)/T),nT=Math.pow(2,TZ),need={};
  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){if(y<0||y>=nT)continue;const xx=((x%nT)+nT)%nT,k=TZ+"/"+xx+"/"+y,key=k+"@"+x;need[key]=1;let im=cache[key];if(!im){im=new Image();im.src="https://cyberjapandata.gsi.go.jp/xyz/std/"+k+".png";cache[key]=im;tiles.appendChild(im)}im.style.width=im.style.height=T+"px";im.style.left=(x*T-ox)+"px";im.style.top=(y*T-oy)+"px"}
- Object.keys(cache).forEach(k=>{if(!need[k]){cache[k].remove();delete cache[k]}});
+ Object.keys(cache).forEach(k=>{if(!need[k]){cache[k].remove();delete cache[k]}})}
  const P=(lon,lat)=>[wx(lon,Z)-ox,wy(lat,Z)-oy];
  let s="";
  let tD="";
@@ -169,14 +173,34 @@ function fit(list,minZ,maxZ){if(!list.length)return;let a=1e9,c=-1e9,d=1e9,e=-1e
  const[,,W,H,top,bot]=OFF(),aw=W-80,ah=bot-top-50;let z=maxZ;while(z>minZ&&(wx(c,z)-wx(a,z)>aw||wy(d,z)-wy(e,z)>ah))z--;Z=z;C={lat:(d+e)/2,lon:(a+c)/2};render()}
 /* 操作（ドラッグ・ピンチ・タップ） */
 let drag=null,pts={},pinch=null,moved=0,down=null,drawing=false,draft=[];
-map.addEventListener("pointerdown",e=>{map.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];const k=Object.keys(pts);moved=0;if(k.length==1){drag={x:e.clientX,y:e.clientY};down=[e.clientX,e.clientY]}else if(k.length==2){const a=pts[k[0]],b=pts[k[1]];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag=null}});
-map.addEventListener("pointermove",e=>{if(!pts[e.pointerId])return;pts[e.pointerId]=[e.clientX,e.clientY];const k=Object.keys(pts);
+map.addEventListener("pointerdown",e=>{if(GM)return;map.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];const k=Object.keys(pts);moved=0;if(k.length==1){drag={x:e.clientX,y:e.clientY};down=[e.clientX,e.clientY]}else if(k.length==2){const a=pts[k[0]],b=pts[k[1]];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag=null}});
+map.addEventListener("pointermove",e=>{if(GM||!pts[e.pointerId])return;pts[e.pointerId]=[e.clientX,e.clientY];const k=Object.keys(pts);
  if(k.length==1&&drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);drag={x:e.clientX,y:e.clientY};C={lat:latOf(wy(C.lat,Z)-dy,Z),lon:lonOf(wx(C.lon,Z)-dx,Z)};render()}
  else if(k.length==2&&pinch){moved+=99;const a=pts[k[0]],b=pts[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d/pinch>1.45&&Z<19){Z++;pinch=d;render()}else if(d/pinch<.69&&Z>12){Z--;pinch=d;render()}}});
-const up=e=>{const was=Object.keys(pts).length==1&&moved<8&&down;delete pts[e.pointerId];drag=null;pinch=null;const k=Object.keys(pts);if(k.length==1)drag={x:pts[k[0]][0],y:pts[k[0]][1]};
- if(was&&e.type=="pointerup"){const[CX,CY]=OFF(),px=wx(C.lon,Z)-CX+e.clientX,py=wy(C.lat,Z)-CY+e.clientY;const la=latOf(py,Z),lo=lonOf(px,Z);if(drawing){draft.push([la,lo]);render()}else{const b=hit(la,lo);if(b&&b.exr)toast(b.id+"：アスク社に委託（今回は配りません）・推定"+b.n+"枚");pick(b&&!b.ex?b:null)}}down=null};
+const up=e=>{if(GM)return;const was=Object.keys(pts).length==1&&moved<8&&down;delete pts[e.pointerId];drag=null;pinch=null;const k=Object.keys(pts);if(k.length==1)drag={x:pts[k[0]][0],y:pts[k[0]][1]};
+ if(was&&e.type=="pointerup"){const[CX,CY]=OFF(),px=wx(C.lon,Z)-CX+e.clientX,py=wy(C.lat,Z)-CY+e.clientY;tapAt(latOf(py,Z),lonOf(px,Z))}down=null};
+function tapAt(la,lo){if(drawing){draft.push([la,lo]);render()}else{const b=hit(la,lo);if(b&&b.exr)toast(b.id+"：アスク社に委託（今回は配りません）・推定"+b.n+"枚");pick(b&&!b.ex?b:null)}}
 map.addEventListener("pointerup",up);map.addEventListener("pointercancel",up);
-$("zi").onclick=()=>{if(Z<19){Z++;render()}};$("zo").onclick=()=>{if(Z>12){Z--;render()}};
+$("zi").onclick=()=>{if(Z<(GM?20:19)){Z++;render()}};$("zo").onclick=()=>{if(Z>(GM?11:12)){Z--;render()}};
+/* ---- Googleマップ（APIキーがあるときだけ。ないときは国土地理院の地図） ---- */
+/* APIキー（naoishix-japan.github.io だけで使えるよう Google 側で制限してあるもの） */
+const GKEY_FIX="";
+const GKEY=(()=>{const q=new URLSearchParams(location.search).get("gk");if(q)LS("ay_gk",q);return GKEY_FIX||q||LS("ay_gk")||""})();
+let GM=null,gOv=null,gZ=null,gC=null;
+const gmProj=()=>gOv&&gOv.getProjection();
+function gmPush(CX,CY,W){const z=Math.round(Z);Z=z;const Hg=GM.getDiv().clientHeight,gx=wx(C.lon,z)+(W/2-CX),gy=wy(C.lat,z)+(Hg/2-CY);
+ GM.setZoom(z);GM.setCenter({lat:latOf(gy,z),lng:lonOf(gx,z)})}
+function gmPull(CX,CY){const pr=gmProj(),c=GM.getCenter(),z=GM.getZoom();if(!c||z==null)return;const q=pr.fromLatLngToContainerPixel(c),ox=wx(c.lng(),z)-q.x,oy=wy(c.lat(),z)-q.y;Z=z;C={lat:latOf(oy+CY,z),lon:lonOf(ox+CX,z)}}
+function gmStart(){if(!GKEY)return;window.gmReady=()=>{const d=$("gmap");
+  GM=new google.maps.Map(d,{zoom:Z,center:{lat:C.lat,lng:C.lon},disableDefaultUI:true,gestureHandling:"greedy",clickableIcons:false,keyboardShortcuts:false,minZoom:11,maxZoom:20,mapTypeId:LS("ay_gsat")?"hybrid":"roadmap"});
+  gOv=new google.maps.OverlayView();gOv.onAdd=()=>{};gOv.onRemove=()=>{};gOv.draw=()=>render();gOv.setMap(GM);
+  document.body.classList.add("gm");gZ=null;
+  ["bounds_changed","idle"].forEach(ev=>GM.addListener(ev,()=>render()));
+  GM.addListener("click",e=>tapAt(e.latLng.lat(),e.latLng.lng()));
+  $("zt").onclick=()=>{const sat=GM.getMapTypeId()!="hybrid";GM.setMapTypeId(sat?"hybrid":"roadmap");LS("ay_gsat",sat?1:0);$("zt").innerHTML=sat?"🗺<small>地図</small>":"🛰<small>写真</small>"};
+  if(LS("ay_gsat"))$("zt").innerHTML="🗺<small>地図</small>"};
+ const sc=document.createElement("script");sc.async=true;sc.src="https://maps.googleapis.com/maps/api/js?"+(GKEY=="nokey"?"":"key="+encodeURIComponent(GKEY)+"&")+"callback=gmReady&language=ja&region=JP&loading=async&v=weekly";sc.onerror=()=>toast("⚠ Googleマップを読み込めませんでした（国土地理院の地図で表示します）");document.head.appendChild(sc)}
+gmStart();
 $("za").onclick=()=>{selTown="";fit(allB(),12,17);if(ST==1)p1()};
 $("zm").onclick=()=>{if(me){C={lat:me.lat,lon:me.lon};if(Z<17)Z=17;render()}else{startGPS(true)}};
 /* ---- 足あと・範囲（この端末に保存。ログインしていれば Google にも保存） ---- */
